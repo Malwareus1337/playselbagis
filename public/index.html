@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="tr-TR" dir="ltr">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Yayıncı Başvurusu &amp; Panel | Playsell</title>
+  <meta name="description" content="Yayıncı programımıza başvurun ve Streamlabs OAuth2 entegrasyonunuzu yönetin.">
+  <meta name="keywords" content="e-pin, oyun kodları, dijital hediye kartı, streamlabs oauth2">
+  <meta name="author" content="Playsell">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Main Playsell CSS -->
+  <link rel="stylesheet" href="https://playsel.com/assets-front/css/main-front.css?v=1794493654">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <link rel="stylesheet" href="/css/streamlabs-studio.css">
+  <link rel="shortcut icon" href="https://cdn1.playsel.com/uploads/cdn-gallery/general/favicon.ico">
+
+  <style>
+    :root {
+      --accent: #c79a3e;
+      --secondary: #f98a2c;
+    }
+  </style>
+</head>
+
+<body class="body">
+  <div id="wrapper">
+    <div id="page" class="home-1">
+
+      <style id="playsel-header-redesign-styles">
+        .navbar { padding: 8px 0 !important; transition: all 0.2s ease !important; }
+        .navbar .container { min-height: 52px !important; }
+        .header-logo-area { display: inline-flex !important; align-items: center !important; }
+        .header-logo-area img { height: 30px !important; width: auto !important; max-width: 120px !important; object-fit: contain !important; }
+        .search-bar {
+          min-height: 38px !important; height: 38px !important; padding: 0 10px 0 14px !important;
+          display: flex !important; align-items: center !important; background: #161a23 !important;
+          border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 9px !important;
+        }
+        .search-bar input { font-size: 13px !important; line-height: 38px !important; }
+        .search-icon-btn {
+          width: 28px !important; height: 28px !important; border-radius: 7px !important;
+          border: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(255, 255, 255, 0.02) !important;
+          display: inline-flex !important; align-items: center !important; justify-content: center !important;
+          flex-shrink: 0 !important; color: #ffb300;
+        }
+        .btn-lang {
+          display: inline-flex !important; align-items: center !important; gap: 7px !important;
+          padding: 0 11px !important; min-height: 38px !important; height: 38px !important;
+          background: #1b202a !important; border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          border-radius: 10px !important; color: #ffffff !important; font: 600 13px/1 Poppins, Arial, sans-serif !important;
+          transition: all 0.2s ease !important; cursor: pointer !important; white-space: nowrap !important;
+        }
+        .btn-lang:hover { background: #232936 !important; border-color: rgba(255, 255, 255, 0.16) !important; }
+        .btn-lang-flag { width: 19px !important; height: 13px !important; border-radius: 2px !important; object-fit: cover !important; flex-shrink: 0 !important; }
+        .btn-lang-name { font-size: 13px !important; font-weight: 600 !important; color: #ffffff !important; }
+        .btn-lang-chevron { color: #8c95a6 !important; transition: transform 0.2s !important; flex-shrink: 0 !important; }
+        .btn-auth-user {
+          display: inline-flex !important; align-items: center !important; gap: 8px !important;
+          padding: 2px 10px 2px 5px !important; min-height: 38px !important; height: 38px !important;
+          background: #191e28 !important; border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          border-radius: 10px !important; text-decoration: none !important;
+          transition: all 0.2s ease !important; cursor: pointer !important; white-space: nowrap !important;
+        }
+        .btn-auth-user:hover { background: #1f2533 !important; border-color: rgba(245, 184, 46, 0.35) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important; }
+        .btn-auth-avatar {
+          width: 32px !important; height: 32px !important; border-radius: 7px !important;
+          background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(245, 184, 46, 0.28) !important;
+          display: flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important;
+        }
+        .btn-auth-avatar svg { width: 16px !important; height: 16px !important; }
+        .btn-auth-info { display: flex !important; flex-direction: column !important; text-align: left !important; line-height: 1.15 !important; gap: 2px !important; }
+        .btn-auth-name { font: 700 12.5px Poppins, Arial, sans-serif !important; color: #ffffff !important; white-space: nowrap !important; max-width: 125px !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+        .btn-auth-balance { font: 700 11.5px Poppins, Arial, sans-serif !important; color: #22c55e !important; letter-spacing: -0.1px !important; }
+        .btn-auth-chevron { color: #64748b !important; transition: transform 0.2s, color 0.2s !important; flex-shrink: 0 !important; }
+        .nav-left .btn-categories, .btn-categories {
+          display: inline-flex !important; align-items: center !important; gap: 7px !important;
+          padding: 0 12px !important; min-height: 38px !important; height: 38px !important;
+          background: #1b202a !important; border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          border-radius: 10px !important; color: #ffffff !important; font: 600 13px/1 Poppins, Arial, sans-serif !important;
+          cursor: pointer !important; white-space: nowrap !important; transition: all 0.2s ease !important;
+        }
+        .btn-categories:hover { background: #232936 !important; border-color: rgba(245, 184, 46, 0.35) !important; }
+        .btn-categories-badge {
+          width: 26px !important; height: 26px !important; border-radius: 6px !important;
+          background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(245, 184, 46, 0.28) !important;
+          display: inline-flex !important; align-items: center !important; justify-content: center !important;
+          flex-shrink: 0 !important; color: #f5b82e;
+        }
+        .btn-categories-text { font: 600 13px/1 Poppins, Arial, sans-serif !important; color: #ffffff !important; }
+        @media (max-width: 850px) {
+          .navbar { padding: 10px 0 !important; }
+          .navbar .container {
+            display: grid !important; grid-template-columns: repeat(6, 1fr) !important;
+            row-gap: 8px !important; column-gap: 8px !important; align-items: center !important;
+            padding-left: 12px !important; padding-right: 12px !important; box-sizing: border-box !important;
+            width: 100% !important; max-width: 100% !important;
+          }
+          .nav-left, .nav-right { display: contents !important; margin: 0 !important; padding: 0 !important; }
+          .header-logo-area { grid-row: 1 !important; grid-column: 1 / 4 !important; justify-self: start !important; }
+          .btn-lang { grid-row: 1 !important; grid-column: 4 / 7 !important; justify-self: end !important; height: 36px !important; min-height: 36px !important; }
+          .btn-categories { grid-row: 2 !important; grid-column: 1 / 4 !important; width: 100% !important; height: 40px !important; justify-content: center !important; }
+          .btn-auth-user { grid-row: 2 !important; grid-column: 4 / 7 !important; width: 100% !important; height: 40px !important; }
+          .btn-auth-chevron { display: none !important; }
+          .search-bar { grid-row: 3 !important; grid-column: 1 / 7 !important; width: 100% !important; height: 42px !important; }
+        }
+      </style>
+
+      <!-- NAVBAR -->
+      <nav class="navbar" id="navbar">
+        <div class="container">
+          <div class="nav-left">
+            <div class="header-logo-area">
+              <a href="https://playsel.com/tr-TR" rel="home" class="main-logo">
+                <img id="logo_header" src="https://cdn1.playsel.com/uploads/cdn-gallery/general/cdn_6accf610345499.09072644.webp" alt="Playsell | E-Pin, ve Dijital Hediye Kartları-Logo">
+              </a>
+            </div>
+            <a href="https://playsel.com/tr-TR/categories" class="btn-categories" id="btn-categories">
+              <span class="btn-categories-badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </span>
+              <span class="btn-categories-text">Kategoriler</span>
+            </a>
+          </div>
+
+          <div class="search-bar" id="search-bar" style="position: relative;">
+            <input type="text" aria-label="Arama" placeholder="Arama" id="search-input" autocomplete="off">
+            <div class="search-icon-btn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#f5b82e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+          </div>
+
+          <div class="nav-right">
+            <button type="button" class="btn-lang" id="openRegionModal">
+              <img src="https://flagcdn.com/w40/tr.png" alt="TR" class="btn-lang-flag">
+              <span class="btn-lang-name">Türkiye</span>
+              <svg viewBox="0 0 24 24" class="btn-lang-chevron" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <a href="https://playsel.com/tr-TR/profile" class="btn-auth-user" id="btn-auth" data-open-account-drawer="true">
+              <div class="btn-auth-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#f5b82e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div class="btn-auth-info">
+                <span class="btn-auth-name">Serto Denizgünü</span>
+                <span class="btn-auth-balance">0,00 TL</span>
+              </div>
+              <svg viewBox="0 0 24 24" class="btn-auth-chevron" width="13" height="13" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Account Drawer -->
+      <style id="playsel-account-drawer-styles">
+        .psd-backdrop { position: fixed; inset: 0; background: rgba(8, 11, 16, 0.72); backdrop-filter: blur(4px); z-index: 99998; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .psd-backdrop.is-open { opacity: 1; visibility: visible; }
+        .psd-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 375px; max-width: 90vw; background: #141720; border-left: 1px solid rgba(255, 255, 255, 0.08); box-shadow: -10px 0 35px rgba(0, 0, 0, 0.55); z-index: 99999; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); box-sizing: border-box; }
+        .psd-drawer.is-open { transform: translateX(0); }
+        .psd-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; background: #161b24; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .psd-user-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .psd-avatar { width: 44px; height: 44px; border-radius: 12px; background: #1f2532; border: 1px solid rgba(255, 255, 255, 0.09); color: #f5b82e; font: 700 15px/1 Poppins, Arial, sans-serif; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .psd-username { font: 700 16px/1.3 Poppins, Arial, sans-serif; color: #ffffff; }
+        .psd-close-btn { width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: #8c95a6; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .psd-close-btn svg { width: 18px; height: 18px; }
+        .psd-body { flex: 1; overflow-y: auto; padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 12px; }
+        .psd-balance-card { background: radial-gradient(circle at 18% 25%, rgba(245, 184, 46, 0.12) 0%, rgba(245, 184, 46, 0.03) 42%, rgba(24, 29, 40, 0.98) 75%), #171b26; border: 1px solid rgba(245, 184, 46, 0.22); border-radius: 14px; padding: 18px 20px; }
+        .psd-balance-row { display: flex; align-items: center; justify-content: space-between; }
+        .psd-balance-col { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .psd-balance-divider { width: 1px; height: 38px; background: rgba(255, 255, 255, 0.08); margin: 0 16px; }
+        .psd-balance-label { font: 500 11px/1.2 Poppins, Arial, sans-serif; color: #8c95a6; }
+        .psd-balance-val { font: 800 22px/1.15 Poppins, Arial, sans-serif; color: #ffffff; }
+        .psd-balance-val.is-gold { color: #f5b82e; }
+        .psd-balance-val .psd-curr { font: 700 11.5px/1 Poppins, Arial, sans-serif; }
+        .psd-topup-btn { display: flex !important; align-items: center !important; justify-content: space-between !important; background: linear-gradient(135deg, #fbb034 0%, #ffc629 100%) !important; border-radius: 10px !important; padding: 11px 16px !important; margin-top: 14px !important; color: #14171f !important; font: 700 13px/1.2 Poppins, Arial, sans-serif !important; text-decoration: none !important; min-height: 44px !important; }
+        .psd-topup-left { display: flex; align-items: center; gap: 10px; }
+        .psd-topup-left svg, .psd-arrow-icon { width: 17px; height: 17px; stroke: #14171f !important; }
+        .psd-menu-card { background: #1a1f2b; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; }
+        .psd-menu-category { font: 700 10.5px/1.2 Poppins, Arial, sans-serif; letter-spacing: 0.8px; color: #64748b; text-transform: uppercase; margin-bottom: 4px; padding: 2px 2px 6px; }
+        .psd-menu-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 4px; color: #dce2ec; text-decoration: none !important; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+        .psd-menu-item:last-child { border-bottom: none; }
+        .psd-menu-item:hover { color: #f5b82e; }
+        .psd-item-left { display: flex; align-items: center; gap: 12px; font: 500 13px/1.2 Poppins, Arial, sans-serif; }
+        .psd-chevron { width: 14px; height: 14px; color: #475569; }
+        .psd-logout-btn { display: flex; align-items: center; justify-content: center; gap: 9px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 12px; padding: 13px 16px; color: #f87171; font: 700 13.5px/1.2 Poppins, Arial, sans-serif; text-decoration: none !important; }
+        body.psd-open { overflow: hidden !important; }
+      </style>
+
+      <div class="psd-backdrop" id="psdBackdrop" aria-hidden="true"></div>
+      <aside class="psd-drawer" id="psdDrawer" aria-label="Kullanıcı Menüsü" aria-hidden="true">
+        <div class="psd-header">
+          <div class="psd-user-info">
+            <div class="psd-avatar">SD</div>
+            <div class="psd-username">Serto Denizgünü</div>
+          </div>
+          <button type="button" class="psd-close-btn" id="psdCloseBtn" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="psd-body">
+          <div class="psd-balance-card">
+            <div class="psd-balance-row">
+              <div class="psd-balance-col">
+                <span class="psd-balance-label">Mevcut Bakiye</span>
+                <span class="psd-balance-val is-gold">0,00 <span class="psd-curr">TL</span></span>
+              </div>
+              <div class="psd-balance-divider" aria-hidden="true"></div>
+              <div class="psd-balance-col">
+                <span class="psd-balance-label">Çekilebilir Bakiye</span>
+                <span class="psd-balance-val">0,00 <span class="psd-curr">TL</span></span>
+              </div>
+            </div>
+            <a href="https://playsel.com/tr-TR/profile/wallet" class="psd-topup-btn">
+              <span class="psd-topup-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>
+                </svg>
+                <span>Bakiye Yükle</span>
+              </span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="psd-arrow-icon">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div class="psd-menu-card">
+            <div class="psd-menu-category">İŞ ORTAKLIĞI</div>
+            <a href="#streamer-apply" class="psd-menu-item" data-switch-view="streamer">
+              <span class="psd-item-left"><span>Yayıncı Başvurusu</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="psd-chevron"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#streamer-panel" class="psd-menu-item" data-switch-view="streamer-panel">
+              <span class="psd-item-left"><span>Yayıncı Paneli</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="psd-chevron"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+          <a href="https://playsel.com/tr-TR/auth/logout" class="psd-logout-btn"><span>Çıkış Yap</span></a>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+        <style>
+          :root {
+            color-scheme: dark;
+            --bg: #11151d;
+            --surface: #1e222d;
+            --surface-2: #232632;
+            --surface-3: #272b38;
+            --line: #2d3343;
+            --line-soft: #242a38;
+            --text: #f2f2f2;
+            --muted: #a3a9b5;
+            --dim: #858585;
+            --accent: #ffb300;
+            --accent-deep: #ff7300;
+            --gold: var(--accent);
+            --accent-ink: #11151d;
+            --green: #27c997;
+            --red: #ff6552;
+            --radius: 14px;
+            --max: 1440px;
+          }
+
+          * { box-sizing: border-box; }
+          html { scroll-behavior: smooth; background: var(--bg); }
+          body { min-width: 320px; margin: 0; background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; }
+          button, input, select, textarea { font: inherit; }
+          button { color: inherit; }
+          button:focus-visible, a:focus-visible { outline: 2px solid #ffdc75; outline-offset: 3px; }
+          input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: none !important; border-color: var(--accent, #fab316) !important;
+            box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.12) !important;
+          }
+          [hidden] { display: none !important; }
+
+          .icon { display: block; width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+          .workspace {
+            display: grid; grid-template-columns: 246px minmax(0, 1fr); align-items: start;
+            gap: 26px; width: min(calc(100% - 48px), var(--max)); margin: 27px auto 56px;
+          }
+
+          .sidebar {
+            position: sticky; top: 92px; min-width: 0; padding: 9px;
+            border: 1px solid var(--line); border-radius: 16px;
+            background: linear-gradient(155deg, #151923, #11151d); box-shadow: 0 15px 38px #0003;
+          }
+
+          .profile-user-card {
+            position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 72px;
+            margin: 0 0 11px; padding: 10px; overflow: hidden; border: 1px solid #303645; border-radius: 12px;
+            background: #10141c; color: inherit; text-align: left; cursor: pointer; transition: border-color .18s, background .18s;
+          }
+          .profile-user-card:hover { border-color: #46515c; background: #131720; }
+          .avatar { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid #dfaa18; border-radius: 50%; background: var(--accent); color: #18150c; font-size: .91rem; font-weight: 900; }
+          .user-copy { min-width: 0; }
+          .user-copy strong { display: block; color: #f3f5f6; font-size: .78rem; font-weight: 800; }
+          .user-copy small { display: block; max-width: 143px; margin-top: 3px; overflow: hidden; color: #89949f; font-size: .68rem; line-height: 1.2; text-overflow: ellipsis; }
+          .profile-mobile-arrow { display: none; place-items: center; width: 34px; height: 34px; margin-left: auto; padding: 8px; border: 1px solid #363c4b; border-radius: 9px; background: #171c29; color: #bec7ce; }
+          .profile-menus-wrapper { display: flex; flex-direction: column; }
+          .nav-group-title { margin: 18px 9px 7px; color: #77838e; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+          .account-nav { display: grid; gap: 3px; }
+          .nav-link {
+            display: flex; align-items: center; gap: 11px; width: 100%; min-height: 41px; padding: 0 11px;
+            border: 1px solid transparent; border-radius: 9px; background: transparent; color: #a2acb6;
+            font-size: .78rem; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer;
+            transition: background .16s, border-color .16s, color .16s;
+          }
+          .nav-link .icon { width: 16px; height: 16px; color: #808c97; }
+          .nav-link:hover { background: #ffffff07; color: #f5f6f7; }
+          .nav-link.active { border-color: #4b4129; background: #1e1c16; color: #fff; box-shadow: inset 3px 0 var(--accent); }
+          .nav-link.active .icon { color: var(--accent); }
+          .nav-link.logout { margin-top: 4px; color: #ed806e; }
+          .nav-link.logout .icon { color: #ed806e; }
+
+          .content, .view { display: grid; min-width: 0; gap: 18px; }
+
+          .page-hero { display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 3px 2px 15px; border-bottom: 1px solid var(--line-soft); }
+          .hero-icon { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid #343b4a; border-radius: 12px; background: #171c27; color: var(--accent); }
+          .hero-icon .icon { width: 20px; height: 20px; }
+          .hero-copy { min-width: 0; }
+          .hero-copy h1 { margin: 0; color: #f5f6f7; font-size: clamp(1.2rem, 1.8vw, 1.52rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+          .hero-copy p { margin: 5px 0 0; color: #8e9aa5; font-size: .78rem; }
+
+          .panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #141822, #11151d); box-shadow: 0 10px 30px #0000001c; padding: 20px; }
+          .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+          .subheading { display: inline-flex !important; align-items: center !important; gap: 9px !important; margin: 0 !important; color: #f3f5f6 !important; font-size: 0.96rem !important; font-weight: 700 !important; line-height: 1.25 !important; }
+          .subheading .icon { width: 18px !important; height: 18px !important; stroke: var(--accent) !important; }
+          .panel-body { min-width: 0; }
+
+          .primary-button, .secondary-button {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 42px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px;
+            font-size: .78rem; font-weight: 700; text-decoration: none; cursor: pointer;
+            transition: background .16s, border-color .16s, color .16s, filter .16s, transform .16s;
+          }
+          .primary-button { background: linear-gradient(110deg, var(--accent), var(--accent-deep)); color: var(--accent-ink); box-shadow: 0 5px 16px #e9910018; }
+          .primary-button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+          .primary-button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+          .secondary-button { border-color: #353b4a; background: #151923; color: #e2e7ea; }
+          .secondary-button:hover { border-color: #616d78; background: #1b202d; }
+
+          .info-banner {
+            display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px;
+            border: 1px solid #403b2b; border-radius: 10px; background: #1c1a15; color: #d6c28a; font-size: .74rem; line-height: 1.55;
+          }
+          .info-banner .icon { width: 16px; height: 16px; margin-top: 2px; color: var(--accent); flex-shrink: 0; }
+
+          .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+          .field { display: grid; gap: 7px; min-width: 0; align-content: start; }
+          .field.full { grid-column: 1 / -1; }
+          .field label { color: #9ba6b0; font-size: .73rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+          .field label .req { color: var(--accent); margin-left: 2px; }
+          .field label .opt { color: #687581; font-size: .66rem; font-weight: 500; }
+          .field input, .field select, .field textarea {
+            width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #303645; border-radius: 9px;
+            background: #0e121a; color: #edf0f2; font-size: .82rem;
+            transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+          }
+          .field input:hover, .field select:hover, .field textarea:hover { border-color: #445464; background-color: #111620; }
+          .field input:focus, .field select:focus, .field textarea:focus { outline: none !important; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.12); }
+          .field input::placeholder, .field textarea::placeholder { color: #5f6c79; }
+          .field textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+
+          .amount-field { position: relative; display: flex; align-items: center; width: 100%; }
+          .amount-field input { padding-right: 52px; font-weight: 700; }
+          .amount-field .currency { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; padding-left: 10px; height: 24px; border-left: 1px solid #303748; color: var(--accent); font-size: .78rem; font-weight: 700; pointer-events: none; }
+
+          .divider { height: 1px; margin: 18px 0; border: 0; background: var(--line-soft); }
+
+          .toast {
+            position: fixed; top: 24px; right: 24px; z-index: 999999; max-width: min(440px, calc(100vw - 32px));
+            padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.08); border-left: 4px solid var(--accent);
+            border-radius: 12px; background: rgba(18, 22, 28, 0.96); backdrop-filter: blur(14px);
+            color: #ffffff; font-size: .82rem; font-weight: 500; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+            opacity: 0; transform: translateY(-16px); pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+          }
+          .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+          .toast.is-error { border-left-color: var(--red); }
+          .toast.is-success { border-left-color: var(--green); }
+
+          /* Progress & Wizard */
+          .sa-progress-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #161b26, #11151d); box-shadow: 0 10px 28px #0000001c; }
+          .sa-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+          .sa-progress-label { display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; color: #f0f2f4; }
+          .sa-progress-label .sa-step-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #211f18; border: 1px solid #544727; color: var(--accent); font-size: .68rem; font-weight: 700; }
+          .sa-progress-pct { font-size: .76rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+          .sa-progress-track { position: relative; width: 100%; height: 7px; border-radius: 999px; background: #1b202d; border: 1px solid #293040; overflow: hidden; margin-bottom: 16px; }
+          .sa-progress-fill { height: 100%; width: 33.333%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-deep)); box-shadow: 0 0 12px rgba(255, 179, 0, 0.35); transition: width .38s cubic-bezier(0.22, 1, 0.36, 1); }
+          .sa-steps-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+          .sa-step-btn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #282e3d; border-radius: 10px; background: #121620; color: #8894a2; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+          .sa-step-btn:hover:not(:disabled) { border-color: #3d4559; background: #161b27; }
+          .sa-step-btn.is-active { border-color: #65552b; background: #1e1c16; color: #ffffff; }
+          .sa-step-btn.is-done { border-color: #215441; background: #13211b; color: #dcebe5; }
+          .sa-step-num { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; border: 1px solid #333a4b; background: #181d2a; color: #9aa5b1; font-size: .74rem; font-weight: 800; transition: all .2s; }
+          .sa-step-btn.is-active .sa-step-num { border-color: var(--accent); background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #11151d; }
+          .sa-step-btn.is-done .sa-step-num { border-color: #27c997; background: #184232; color: #49d4a3; }
+          .sa-step-copy { min-width: 0; display: grid; gap: 2px; }
+          .sa-step-copy strong { font-size: .74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .sa-step-copy small { font-size: .64rem; color: #778390; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .sa-step-btn.is-active .sa-step-copy small { color: #cbb781; }
+          .sa-step-btn.is-done .sa-step-copy small { color: #67b99b; }
+          .sa-step-pane { animation: saFadeIn .22s ease-out; }
+          .sa-step-pane[hidden] { display: none !important; }
+
+          #view-streamer > .page-hero, #view-streamer > .sa-progress-card, #view-streamer > .panel,
+          #view-streamer-panel > .page-hero, #view-streamer-panel > .sp-tab-bar, #view-streamer-panel > .sp-tab-pane {
+            opacity: 0; transform: translateY(10px);
+            transition: opacity .45s cubic-bezier(0.22, 1, 0.36, 1), transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          #view-streamer > .page-hero, #view-streamer-panel > .page-hero { transition-delay: 80ms; }
+          #view-streamer > .sa-progress-card, #view-streamer-panel > .sp-tab-bar { transition-delay: 140ms; }
+          #view-streamer > .panel, #view-streamer-panel > .sp-tab-pane { transition-delay: 220ms; }
+          #view-streamer.is-ready > .page-hero, #view-streamer.is-ready > .sa-progress-card, #view-streamer.is-ready > .panel,
+          #view-streamer-panel.is-ready > .page-hero, #view-streamer-panel.is-ready > .sp-tab-bar, #view-streamer-panel.is-ready > .sp-tab-pane {
+            opacity: 1; transform: translateY(0);
+          }
+
+          .sa-cover-uploader { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 18px; padding: 14px 16px; border: 1px dashed #3a4255; border-radius: 12px; background: #0e121a; transition: border-color .2s, background .2s; }
+          .sa-cover-uploader:hover, .sa-cover-uploader.is-dragover { border-color: var(--accent); background: #131823; }
+          .sa-cover-preview { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid #343b4c; background: linear-gradient(135deg, #171c27, #11151d); display: grid; place-items: center; overflow: hidden; color: #778390; }
+          .sa-cover-preview img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
+          .sa-cover-preview.has-image { border-color: var(--accent); }
+          .sa-cover-badge { position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 5px; background: rgba(14, 18, 26, 0.82); border: 1px solid rgba(255, 255, 255, 0.12); color: #cbd3dc; font-size: .58rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+          .sa-cover-content { display: grid; gap: 10px; min-width: 0; }
+
+          /* Tabs */
+          .sp-tab-bar { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #151924, #11151d); overflow-x: auto; }
+          .sp-tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #929da7; font-size: .78rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background .16s, border-color .16s, color .16s; }
+          .sp-tab-btn .icon { width: 16px; height: 16px; }
+          .sp-tab-btn:hover { background: rgba(255, 255, 255, 0.04); color: #f0f2f4; }
+          .sp-tab-btn.is-active { border-color: #514626; background: #211f18; color: #ffffff; }
+          .sp-tab-btn.is-active .icon { color: var(--accent); }
+          .sp-tab-pane { animation: saFadeIn .22s ease-out; min-width: 0; max-width: 100%; }
+          .sp-tab-pane[hidden] { display: none !important; }
+
+          .sp-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+          .sp-stats-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+          .sp-stat-card { padding: 14px 16px; border: 1px solid #292f3e; border-radius: 12px; background: #131721; display: grid; gap: 6px; }
+          .sp-stat-label { display: flex; align-items: center; gap: 7px; color: #8f9aa7; font-size: .68rem; font-weight: 600; }
+          .sp-stat-label .icon { width: 14px; height: 14px; color: var(--accent); }
+          .sp-stat-value { color: #f4f6f8; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+          .sp-stat-value.is-gold { color: var(--accent); }
+          .sp-stat-value.is-green { color: #49d4a3; }
+
+          .sp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #262c3a; border-radius: 11px; background: #0f131b; }
+          .sp-table { width: 100%; border-collapse: collapse; text-align: left; }
+          .sp-table thead th { padding: 11px 13px; border-bottom: 1px solid #292f3e; background: #141924; color: #7f8c97; font-size: .63rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+          .sp-table tbody td { padding: 12px 13px; border-bottom: 1px solid #202533; color: #d8dde2; font-size: .75rem; vertical-align: middle; }
+          .sp-table tbody tr:last-child td { border-bottom: 0; }
+          .sp-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+          .sp-donor-name { font-weight: 700; color: #f2f4f6; white-space: nowrap; }
+          .sp-donor-msg { color: #a7b1bc; max-width: 340px; line-height: 1.4; }
+          .sp-amount-pos { color: #49d4a3; font-weight: 800; white-space: nowrap; }
+          .sp-badge-done { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; border: 1px solid #215441; background: #14271f; color: #49d4a3; font-size: .64rem; font-weight: 700; white-space: nowrap; }
+
+          .sp-contract-box { padding: 16px; border: 1px solid #292f3e; border-radius: 12px; background: #10141d; margin-bottom: 16px; }
+          .sp-contract-box-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+          .sp-contract-legend { display: flex; align-items: center; gap: 14px; font-size: .67rem; color: #8f9aa7; }
+          .sp-legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+          .sp-legend-dot.paid { background: #27c997; }
+          .sp-legend-dot.upcoming { background: #2d3447; border: 1px solid #454f68; }
+          .sp-months-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+          .sp-month-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 9px 4px; border: 1px solid #2b3243; border-radius: 8px; background: #151a26; text-align: center; min-width: 0; }
+          .sp-month-num { font-size: .57rem; font-weight: 700; color: #7d8997; }
+          .sp-month-amt { font-size: .68rem; font-weight: 800; color: #d6dce4; }
+          .sp-month-state { font-size: .54rem; font-weight: 700; color: #6b7685; }
+          .sp-month-box.is-paid { border-color: #216b51; background: linear-gradient(180deg, rgba(39, 201, 151, 0.2), rgba(20, 43, 35, 0.92)); }
+          .sp-month-box.is-paid .sp-month-num { color: #7ce6c1; }
+          .sp-month-box.is-paid .sp-month-amt { color: #ffffff; }
+          .sp-month-box.is-paid .sp-month-state { color: #49d4a3; }
+
+          .sp-perks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+          .sp-perk-card { padding: 16px; border: 1px solid #292f3e; border-radius: 12px; background: #131721; display: grid; gap: 10px; align-content: start; }
+          .sp-perk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+          .sp-perk-title { display: inline-flex; align-items: center; gap: 8px; color: #f0f2f4; font-size: .8rem; font-weight: 700; }
+          .sp-perk-title .icon { width: 16px; height: 16px; color: var(--accent); }
+          .sp-discount-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: linear-gradient(135deg, rgba(255, 179, 0, 0.2), rgba(255, 115, 0, 0.14)); border: 1px solid #6b5624; color: var(--accent); font-size: .72rem; font-weight: 800; }
+          .sp-copy-row { display: flex; align-items: center; gap: 8px; }
+          .sp-copy-box { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #2d3446; border-radius: 9px; background: #0d1119; color: #f2f4f6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+          .sp-copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 13px; border: 1px solid #544727; border-radius: 9px; background: #211f18; color: var(--accent); font-size: .72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+          .sp-perk-note { margin: 0; color: #828e9b; font-size: .69rem; line-height: 1.5; }
+
+          @keyframes saFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+          .sa-section-label { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; color: #e6eaee; font-size: .8rem; font-weight: 700; }
+          .sa-section-label .icon { width: 16px; height: 16px; color: var(--accent); }
+          .sa-section-hint { margin: 0 0 6px; color: #7d8997; font-size: .7rem; }
+
+          .sa-logo-uploader { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px dashed #3a4255; border-radius: 12px; background: #0e121a; transition: border-color .2s, background .2s; }
+          .sa-logo-uploader:hover, .sa-logo-uploader.is-dragover { border-color: var(--accent); background: #131823; }
+          .sa-logo-preview { position: relative; width: 72px; height: 72px; flex: none; border-radius: 14px; border: 1px solid #343b4c; background: #171c27; display: grid; place-items: center; overflow: hidden; color: #778390; }
+          .sa-logo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+          .sa-logo-preview.has-image { border-color: var(--accent); }
+          .sa-logo-meta { flex: 1; min-width: 0; display: grid; gap: 4px; }
+          .sa-logo-meta strong { font-size: .78rem; color: #eef0f2; font-weight: 700; }
+          .sa-logo-meta span { font-size: .68rem; color: #828e9b; line-height: 1.4; }
+          .sa-logo-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+          .sa-upload-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid #544727; border-radius: 8px; background: #211f18; color: var(--accent); font-size: .73rem; font-weight: 700; cursor: pointer; }
+          .sa-logo-remove { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 11px; border: 1px solid #5a312c; border-radius: 8px; background: rgba(255, 101, 82, 0.08); color: #ff806e; font-size: .72rem; font-weight: 600; cursor: pointer; }
+
+          .sa-input-icon-wrap { position: relative; display: flex; align-items: center; }
+          .sa-input-prefix { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; background: #171c28; border: 1px solid #2b3242; color: #9ba6b0; pointer-events: none; }
+          .sa-input-prefix.kick { color: #53fc18; border-color: rgba(83, 252, 24, 0.25); background: rgba(83, 252, 24, 0.07); }
+          .sa-input-prefix.twitch { color: #a970ff; border-color: rgba(169, 112, 255, 0.28); background: rgba(169, 112, 255, 0.08); }
+          .sa-input-prefix.youtube { color: #ff4e45; border-color: rgba(255, 78, 69, 0.28); background: rgba(255, 78, 69, 0.08); }
+          .sa-input-prefix.tiktok { color: #f2f2f2; border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); }
+          .sa-input-prefix.instagram { color: #f472b6; border-color: rgba(244, 114, 182, 0.28); background: rgba(244, 114, 182, 0.08); }
+          .sa-input-prefix.x-social { color: #e2e8f0; border-color: rgba(226, 232, 240, 0.18); background: rgba(226, 232, 240, 0.06); }
+          .sa-input-prefix.discord { color: #7289da; border-color: rgba(88, 101, 242, 0.32); background: rgba(88, 101, 242, 0.1); }
+          .sa-social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+          .sa-input-icon-wrap input { padding-left: 48px; }
+
+          /* Streamlabs OAuth Card */
+          .sa-sl-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid #303748; border-radius: 12px; background: #0e121a; transition: border-color .2s, background .2s; flex-wrap: wrap; }
+          .sa-sl-card.is-connected { border-color: #215441; background: linear-gradient(135deg, rgba(39, 201, 151, 0.08), rgba(14, 18, 26, 0.96)); }
+          .sa-sl-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+          .sa-sl-icon { width: 44px; height: 44px; flex: none; border-radius: 11px; border: 1px solid rgba(39, 201, 151, 0.28); background: rgba(39, 201, 151, 0.1); color: #27c997; display: grid; place-items: center; font-size: 18px; }
+          .sa-sl-copy { min-width: 0; display: grid; gap: 3px; }
+          .sa-sl-copy strong { color: #f2f4f6; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+          .sa-sl-copy small { color: #84909d; font-size: .69rem; line-height: 1.45; }
+          .sa-sl-status { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: .63rem; font-weight: 700; background: #1b202d; border: 1px solid #333a4c; color: #9ba6b0; }
+          .sa-sl-status.is-connected { background: #14271f; border-color: #215441; color: #49d4a3; }
+          .sa-sl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border: 1px solid rgba(39, 201, 151, 0.45); border-radius: 9px; background: linear-gradient(135deg, #27c997, #1ca67c); color: #0b1915; font-size: .76rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: filter .16s, transform .16s; }
+          .sa-sl-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+          .sa-sl-btn.is-disconnect { background: rgba(255, 101, 82, 0.1); border-color: rgba(255, 101, 82, 0.35); color: #ff806e; font-weight: 700; }
+
+          .sa-donate-url-box { display: flex; align-items: stretch; width: 100%; min-height: 48px; border: 1px solid #303645; border-radius: 10px; background: #0e121a; overflow: hidden; }
+          .sa-donate-url-box.is-valid { border-color: #215441; }
+          .sa-donate-url-box.is-invalid { border-color: #6b322b; }
+          .sa-donate-prefix { display: inline-flex; align-items: center; padding: 0 14px; background: #171c27; border-right: 1px solid #2b3243; color: #a3adb9; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+          .sa-donate-slug-input { flex: 1; min-width: 0; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 10px 12px !important; min-height: 46px !important; color: #f5f6f7 !important; font-size: .84rem !important; font-weight: 600; }
+          .sa-donate-status-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; flex: none; border-left: 1px solid #232938; background: #121620; color: #5c6875; }
+          .sa-donate-url-box.is-valid .sa-donate-status-icon { color: #27c997; background: rgba(39, 201, 151, 0.08); }
+          .sa-donate-url-box.is-invalid .sa-donate-status-icon { color: #ff6552; background: rgba(255, 101, 82, 0.08); }
+          .sa-donate-hint { margin: 6px 2px 0; font-size: .69rem; color: #828e9b; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+          .sa-donate-hint strong { color: #f0d37c; font-weight: 600; }
+          .sa-donate-hint .is-ok { color: #49d4a3; font-weight: 600; }
+          .sa-donate-hint .is-err { color: #ff806e; font-weight: 600; }
+
+          .sa-guide-box { margin-top: 8px; padding: 13px 15px; border: 1px solid #3a3424; border-radius: 10px; background: linear-gradient(135deg, rgba(255, 179, 0, 0.07), rgba(255, 115, 0, 0.03)); }
+          .sa-guide-title { display: flex; align-items: center; gap: 8px; color: #f1cc6b; font-size: .74rem; font-weight: 700; }
+          .sa-guide-title .icon { width: 16px; height: 16px; color: var(--accent); }
+
+          .sa-donation-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+          .sa-preset-chip { padding: 5px 10px; border-radius: 7px; border: 1px solid #303748; background: #121620; color: #9ba6b0; font-size: .68rem; font-weight: 700; cursor: pointer; transition: all .15s; }
+          .sa-preset-chip:hover { border-color: #65552b; color: #fff; }
+          .sa-preset-chip.is-active { border-color: var(--accent); background: #211f18; color: var(--accent); }
+
+          .sa-cat-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+          .sa-cat-counter { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #171c28; border: 1px solid #2f3648; color: #a3a9b5; font-size: .68rem; font-weight: 700; }
+          .sa-cat-counter strong { color: var(--accent); }
+          .sa-cat-search { position: relative; width: 220px; max-width: 100%; }
+          .sa-cat-search input { width: 100%; min-height: 36px !important; height: 36px; padding: 0 12px 0 34px !important; border: 1px solid #303645; border-radius: 9px !important; background: #0e121a; color: #edf0f2; font-size: .74rem !important; }
+          .sa-cat-search .icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: #72808e; pointer-events: none; }
+          .sa-cat-scroll { max-height: 375px; overflow-y: auto; padding: 12px; border: 1px solid #2b3243; border-radius: 12px; background: #0d1119; }
+          .sa-cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+          .sa-game-card { position: relative; display: flex; flex-direction: column; border: 1.5px solid #282f40; border-radius: 11px; background: #141925; overflow: hidden; cursor: pointer; padding: 0; text-align: left; }
+          .sa-game-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255, 179, 0, 0.18); }
+          .sa-game-cover { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #1a2030; }
+          .sa-game-cover img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; }
+          .sa-game-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 18, 26, 0.05) 35%, rgba(14, 18, 26, 0.88) 100%); pointer-events: none; }
+          .sa-game-check { position: absolute; top: 8px; right: 8px; z-index: 2; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid rgba(255, 255, 255, 0.25); background: rgba(15, 19, 28, 0.72); display: grid; place-items: center; color: transparent; }
+          .sa-game-card.is-selected .sa-game-check { border-color: var(--accent); background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #11151d; }
+          .sa-game-check svg { width: 14px; height: 14px; stroke-width: 2.8; }
+          .sa-game-title { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; font-size: .71rem; font-weight: 700; color: #f5f7f9; line-height: 1.25; }
+
+          .sa-step-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
+          .sa-step-actions .primary-button, .sa-step-actions .secondary-button { min-width: 150px; }
+
+          .sa-review-wrap { display: grid; gap: 16px; }
+          .sa-review-hero { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #353b4c; border-radius: 12px; background: linear-gradient(135deg, rgba(255, 179, 0, 0.06), rgba(18, 22, 32, 0.95)); }
+          .sa-review-logo { width: 64px; height: 64px; flex: none; border-radius: 14px; border: 1.5px solid #5a4c28; background: #171c27; display: grid; place-items: center; overflow: hidden; color: var(--accent); font-size: 1.15rem; font-weight: 800; }
+          .sa-review-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+          .sa-review-hero-info { min-width: 0; flex: 1; }
+          .sa-review-hero-info h3 { margin: 0; color: #f5f6f7; font-size: 1.05rem; font-weight: 700; }
+          .sa-review-hero-info p { margin: 4px 0 0; color: #8f9aa8; font-size: .72rem; }
+          .sa-review-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #211f18; border: 1px solid #544727; color: var(--accent); font-size: .74rem; font-weight: 700; }
+          .sa-review-section { border: 1px solid #292f3e; border-radius: 12px; background: #10141d; overflow: hidden; }
+          .sa-review-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 15px; border-bottom: 1px solid #232938; background: #141925; }
+          .sa-review-section-head h4 { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: #eef0f2; font-size: .8rem; font-weight: 700; }
+          .sa-review-section-head h4 .icon { width: 15px; height: 15px; color: var(--accent); }
+          .sa-edit-step-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #353c4e; border-radius: 7px; background: #181e2c; color: #c5cdd6; font-size: .68rem; font-weight: 600; cursor: pointer; }
+          .sa-review-section-body { padding: 14px 15px; }
+          .sa-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .sa-summary-item { padding: 11px 13px; border: 1px solid #252b3a; border-radius: 9px; background: #141822; }
+          .sa-summary-item.full { grid-column: 1 / -1; }
+          .sa-summary-item small { display: block; color: #7f8b96; font-size: .63rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+          .sa-summary-item strong { display: block; color: #eef0f2; font-size: .77rem; font-weight: 600; word-break: break-word; line-height: 1.45; }
+          .sa-link-list { display: grid; gap: 7px; }
+          .sa-link-row { display: flex; align-items: center; gap: 9px; font-size: .75rem; color: #dce2e8; word-break: break-all; }
+          .sa-link-pill { display: inline-flex; align-items: center; min-width: 88px; padding: 3px 8px; border-radius: 6px; background: #1a202e; border: 1px solid #2d3446; color: #cbd3dc; font-size: .68rem; font-weight: 700; }
+          .sa-tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+          .sa-tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px; border-radius: 8px; background: #211f18; border: 1px solid #544727; color: #f3d277; font-size: .7rem; font-weight: 600; }
+          .sa-tag img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; opacity: 1 !important; }
+          .sa-confirm-box { display: flex; align-items: flex-start; gap: 11px; padding: 13px 15px; border: 1px solid #353b4c; border-radius: 10px; background: #131722; cursor: pointer; }
+          .sa-confirm-box input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+          .sa-confirm-box span { color: #c9d1da; font-size: .74rem; line-height: 1.5; }
+          .sa-submitted-card { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 36px 20px; border: 1px solid #215441; border-radius: 12px; background: linear-gradient(145deg, rgba(39, 201, 151, 0.08), rgba(16, 20, 29, 0.96)); }
+          .sa-submitted-icon { width: 58px; height: 58px; border-radius: 16px; border: 1px solid #27c997; background: #142b23; color: #49d4a3; display: grid; place-items: center; }
+          .sa-submitted-icon .icon { width: 28px; height: 28px; }
+
+          @media (max-width: 1024px) {
+            .sa-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .sa-social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sp-months-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+          }
+          @media (max-width: 850px) {
+            .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; width: calc(100% - 32px); margin: 17px auto 40px; }
+            .sidebar { position: relative; top: auto; padding: 7px; }
+            .profile-mobile-arrow { display: grid; }
+            .profile-menus-wrapper { display: none; padding: 8px 1px 2px; }
+            .profile-menus-wrapper.show-menus { display: flex; }
+          }
+          @media (max-width: 680px) {
+            .sa-steps-row, .form-grid, .sa-summary-grid, .sa-social-grid, .sp-perks-grid, .sa-cover-uploader { grid-template-columns: 1fr; }
+            .field.full, .sa-summary-item.full { grid-column: auto; }
+            .sa-logo-uploader, .sa-review-hero, .sa-sl-card { flex-direction: column; align-items: stretch; }
+            .sa-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .sp-stats-grid, .sp-stats-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sp-months-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+          }
+        </style>
+
+        <!-- SVG Icon Sprite -->
+        <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+          <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></symbol>
+          <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></symbol>
+          <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></symbol>
+          <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="12" width="4" height="7" rx="2"></rect><rect x="17" y="12" width="4" height="7" rx="2"></rect><path d="M17 19c-1 2-3 2-5 2"></path></symbol>
+          <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"></rect><path d="M3 8h18M16 14h2"></path></symbol>
+          <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M7 10h.01M17 15h.01M12 9v7m2-5c0-1-1-2-2-2s-2 1-2 2 1 1 2 2 2 1 2 2-1 2-2 2-2-1-2-2"></path></symbol>
+          <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h3"></path></symbol>
+          <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"></path><path d="m19.4 15 .1.1 1.1 1.8-1.8 3.1-2.1-.5-.2.1-1.1 1.3h-3.6l-.7-1.9-.2-.1-2-.5-1.8 1-3.1-1.8.5-2.1-.1-.2-1.3-1.1v-3.6l1.9-.7.1-.2.5-2-1-1.8L6.4 2.8l2.1.5.2-.1 1.1-1.3h3.6l.7 1.9.2.1 2 .5 1.8-1 3.1 1.8-.5 2.1.1.2 1.3 1.1v3.6l-1.9.7-.1.2Z"></path></symbol>
+          <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 16l4-4-4-4M19 12H9"></path></symbol>
+          <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z"></path><path d="M13 8v2m0 4v2"></path></symbol>
+          <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+          <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1L19 8.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"></path></symbol>
+          <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></symbol>
+          <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+          <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"></path></symbol>
+          <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></symbol>
+          <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"></path></symbol>
+          <symbol id="i-check-plain" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
+          <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></symbol>
+          <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></symbol>
+          <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></symbol>
+          <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></symbol>
+          <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"></rect><path d="M6 12h4m-2-2v4m7-1h.01M18 11h.01"></path></symbol>
+          <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></symbol>
+          <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 18v3"></path></symbol>
+          <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"></path><path d="M14 3v6h5M9 14h6m-6 3h6"></path></symbol>
+          <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></symbol>
+          <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></symbol>
+          <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
+        </svg>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" aria-label="Hesap menüsü">
+          <button class="profile-user-card" id="profile-menu-toggle" type="button" aria-label="Hesap menüsünü aç veya kapat" aria-expanded="false" aria-controls="account-nav">
+            <span class="avatar">Se</span>
+            <span class="user-copy">
+              <strong>Serto Denizgünü</strong>
+              <small>sertan@pinpirikli.com</small>
+            </span>
+            <svg class="icon profile-mobile-arrow" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button>
+          <div class="profile-menus-wrapper" id="account-nav">
+            <div class="nav-group-title">Genel</div>
+            <nav class="account-nav" aria-label="Genel menüsü">
+              <a href="https://playsel.com/tr-TR/profile" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Kontrol Paneli</span></a>
+              <a href="https://playsel.com/tr-TR/profile/orders" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg><span>Siparişlerim</span></a>
+              <a href="https://playsel.com/tr-TR/profile/transactions" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>Bakiye Hareketleri</span></a>
+              <a href="https://playsel.com/tr-TR/profile/tickets" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-headset"></use></svg><span>Destek Taleplerim</span></a>
+            </nav>
+
+            <div class="nav-group-title">Finans</div>
+            <nav class="account-nav" aria-label="Finans menüsü">
+              <a href="https://playsel.com/tr-TR/profile/wallet" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg><span>Cüzdan</span></a>
+              <a href="https://playsel.com/tr-TR/profile/payments" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-cash"></use></svg><span>Ödemeler</span></a>
+              <a href="https://playsel.com/tr-TR/profile/withdrawals" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg><span>Nakit Çekimler</span></a>
+            </nav>
+
+            <div class="nav-group-title">İş Ortaklığı</div>
+            <nav class="account-nav" aria-label="İş Ortaklığı menüsü">
+              <a href="#streamer-apply" class="nav-link active" data-switch-view="streamer"><svg class="icon" aria-hidden="true"><use href="#i-ticket"></use></svg><span>Yayıncı Başvurusu</span></a>
+              <a href="#streamer-panel" class="nav-link" data-switch-view="streamer-panel"><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg><span>Yayıncı Paneli</span></a>
+            </nav>
+
+            <div class="nav-group-title">Hesap</div>
+            <nav class="account-nav" aria-label="Hesap menüsü">
+              <a href="https://playsel.com/tr-TR/profile/settings" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg><span>Ayarlar</span></a>
+              <a href="https://playsel.com/tr-TR/auth/logout" class="nav-link logout"><svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg><span>Çıkış</span></a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <section class="content" aria-live="polite">
+          <!-- ==================== VIEW 1: YAYINCI BAŞVURUSU ==================== -->
+          <section class="view" id="view-streamer" data-view="streamer">
+            <header class="page-hero">
+              <span class="hero-icon"><svg class="icon"><use href="#i-ticket"></use></svg></span>
+              <div class="hero-copy">
+                <h1>Yayıncı Başvurusu</h1>
+                <p>Yayıncı programımıza katılarak özel avantajlardan ve Streamlabs OAuth2 bağış sistemimizden faydalanabilirsiniz.</p>
+              </div>
+            </header>
+
+            <div class="sa-progress-card" aria-label="Başvuru ilerleme durumu">
+              <div class="sa-progress-top">
+                <div class="sa-progress-label">
+                  <span class="sa-step-pill" id="saStepPill">Adım 1 / 3</span>
+                  <span id="saStepTitle">Yayıncı &amp; Profil Bilgileri</span>
+                </div>
+                <span class="sa-progress-pct" id="saProgressPct">%33</span>
+              </div>
+              <div class="sa-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="saProgressBar">
+                <div class="sa-progress-fill" id="saProgressFill" style="width: 33.33%;"></div>
+              </div>
+              <div class="sa-steps-row">
+                <button type="button" class="sa-step-btn is-active" data-step-nav="1">
+                  <span class="sa-step-num" data-step-badge="1">1</span>
+                  <span class="sa-step-copy"><strong>Yayıncı &amp; Profil</strong><small>Ad, kanallar, sosyal &amp; oyunlar</small></span>
+                </button>
+                <button type="button" class="sa-step-btn" data-step-nav="2">
+                  <span class="sa-step-num" data-step-badge="2">2</span>
+                  <span class="sa-step-copy"><strong>Bağış &amp; Streamlabs</strong><small>OAuth2 &amp; min. bağış</small></span>
+                </button>
+                <button type="button" class="sa-step-btn" data-step-nav="3">
+                  <span class="sa-step-num" data-step-badge="3">3</span>
+                  <span class="sa-step-copy"><strong>Başvuru Kontrolü</strong><small>İncele &amp; gönder</small></span>
+                </button>
+              </div>
+            </div>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="subheading" id="saPanelHeading">
+                  <svg class="icon"><use href="#i-edit"></use></svg>
+                  <span id="saPanelHeadingText">1. Adım — Yayıncı, Profil ve Kategori Bilgileri</span>
+                </h2>
+              </div>
+
+              <div class="panel-body">
+                <form id="streamerApplicationForm" action="/api/streamer/apply" method="POST" enctype="multipart/form-data" novalidate>
+
+                  <!-- ADIM 1 -->
+                  <div class="sa-step-pane" data-step-pane="1">
+                    <div class="form-grid">
+                      <div class="field full">
+                        <label for="saNick"><span>Yayıncı Adı <span class="req">*</span></span><span class="opt">Yayınlarda kullandığınız takma ad</span></label>
+                        <input type="text" id="saNick" name="user_streamer_nick" placeholder="Örn: BunnyMontana" required>
+                      </div>
+
+                      <div class="field full">
+                        <label for="saLogoInput"><span>Yayıncı Logosu <span class="req">*</span></span><span class="opt">PNG, JPG veya WEBP • Maks. 2MB</span></label>
+                        <div class="sa-logo-uploader" id="saLogoDropzone">
+                          <div class="sa-logo-preview" id="saLogoPreview"><svg class="icon" style="width:26px;height:26px;"><use href="#i-image"></use></svg></div>
+                          <div class="sa-logo-meta">
+                            <strong id="saLogoFileName">Logo Yükleyin</strong>
+                            <span>Profil sayfanızda ve yayıncı kartınızda görünecek kare logonuzu seçin (Önerilen: 512x512px).</span>
+                          </div>
+                          <div class="sa-logo-actions">
+                            <label for="saLogoInput" class="sa-upload-trigger" style="margin:0;cursor:pointer;">
+                              <svg class="icon" style="width:15px;height:15px;"><use href="#i-upload"></use></svg><span>Görsel Seç</span>
+                            </label>
+                            <button type="button" class="sa-logo-remove" id="saLogoRemove" hidden>Kaldır</button>
+                          </div>
+                          <input type="file" id="saLogoInput" name="user_streamer_logo" accept="image/png,image/jpeg,image/webp" hidden>
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <div class="sa-section-label"><svg class="icon"><use href="#i-link"></use></svg><span>Yayın Platformu Bağlantıları</span></div>
+                        <p class="sa-section-hint">Aktif olarak yayın yaptığınız en az bir platformun kanal bağlantısını girin.</p>
+                      </div>
+
+                      <div class="field">
+                        <label for="saKick"><span>Kick Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix kick"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 3h5v6.5L14.5 3H20l-6.8 8.2L20.5 21H15l-6-7.8V21H4V3z"/></svg></span>
+                          <input type="url" id="saKick" name="stream_kick" placeholder="https://kick.com/yayinciadi">
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="saTwitch"><span>Twitch Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix twitch"><i class="fa-brands fa-twitch"></i></span>
+                          <input type="url" id="saTwitch" name="stream_twitch" placeholder="https://twitch.tv/yayinciadi">
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="saYoutube"><span>YouTube Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix youtube"><i class="fa-brands fa-youtube"></i></span>
+                          <input type="url" id="saYoutube" name="stream_youtube" placeholder="https://youtube.com/@yayinciadi">
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="saTiktok"><span>TikTok Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix tiktok"><i class="fa-brands fa-tiktok"></i></span>
+                          <input type="url" id="saTiktok" name="stream_tiktok" placeholder="https://tiktok.com/@yayinciadi">
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <label for="saAbout"><span>Yayıncı Hakkımda <span class="req">*</span></span><span class="opt" id="saAboutCounter">0 / 500</span></label>
+                        <textarea id="saAbout" name="streamer_about" maxlength="500" placeholder="Kendinizden, yayın saatlerinizden, oynadığınız oyunlardan ve topluluğunuzdan kısaca bahsedin..."></textarea>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:4px 0;">
+                        <div class="sa-section-label"><svg class="icon"><use href="#i-user"></use></svg><span>Sosyal Medya Bağlantıları</span></div>
+                        <p class="sa-section-hint">İzleyicilerinizin size ulaşabileceği sosyal medya ve topluluk hesaplarınızı ekleyebilirsiniz.</p>
+                      </div>
+
+                      <div class="field full">
+                        <div class="sa-social-grid">
+                          <div class="field">
+                            <label for="saInstagram"><span>Instagram</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap">
+                              <span class="sa-input-prefix instagram"><i class="fa-brands fa-instagram"></i></span>
+                              <input type="url" id="saInstagram" name="social_instagram" placeholder="https://instagram.com/yayinciadi">
+                            </div>
+                          </div>
+                          <div class="field">
+                            <label for="saTwitterX"><span>X (Twitter)</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap">
+                              <span class="sa-input-prefix x-social"><i class="fa-brands fa-x-twitter"></i></span>
+                              <input type="url" id="saTwitterX" name="social_x" placeholder="https://x.com/yayinciadi">
+                            </div>
+                          </div>
+                          <div class="field">
+                            <label for="saDiscord"><span>Discord Kanalı</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap">
+                              <span class="sa-input-prefix discord"><i class="fa-brands fa-discord"></i></span>
+                              <input type="url" id="saDiscord" name="social_discord" placeholder="https://discord.gg/davetkodu">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <div class="sa-cat-header">
+                          <div>
+                            <div class="sa-section-label" style="margin:0;"><svg class="icon"><use href="#i-gamepad"></use></svg><span>Yayın Yapılan Kategoriler <span class="req">*</span></span></div>
+                            <p class="sa-section-hint" style="margin:3px 0 0;">Yayınlarınızda içerik ürettiğiniz oyun ve kategorileri seçin.</p>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <span class="sa-cat-counter">Seçili: <strong id="saSelectedCount">0</strong></span>
+                            <div class="sa-cat-search">
+                              <svg class="icon"><use href="#i-search"></use></svg>
+                              <input type="text" id="saCategorySearch" placeholder="Oyun ara...">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="sa-cat-scroll" id="saCategoryScroll"><div class="sa-cat-grid" id="saCategoryGrid"></div></div>
+                        <input type="hidden" id="saSelectedCategoriesInput" name="streamer_categories" value="">
+                      </div>
+                    </div>
+
+                    <div class="sa-step-actions">
+                      <span></span>
+                      <button type="button" class="primary-button" id="btnStep1Next"><span>Devam Et</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+                    </div>
+                  </div>
+
+                  <!-- ADIM 2 (Gerçek Streamlabs OAuth2) -->
+                  <div class="sa-step-pane" data-step-pane="2" hidden>
+                    <div class="form-grid">
+                      <div class="field full">
+                        <label>
+                          <span>Streamlabs Entegrasyonu (OAuth 2.0) <span class="req">*</span></span>
+                          <span class="opt">API Key gerektirmez</span>
+                        </label>
+
+                        <div class="sa-sl-card" id="saStreamlabsCard">
+                          <div class="sa-sl-left">
+                            <div class="sa-sl-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="sa-sl-copy">
+                              <strong>
+                                <span>Streamlabs Hesabı</span>
+                                <span class="sa-sl-status" id="saStreamlabsStatus">Bağlı Değil</span>
+                              </strong>
+                              <small id="saStreamlabsSub">API anahtarı kopyalamanıza gerek yok; Streamlabs OAuth2 ile tek tıkla yetkilendirin.</small>
+                              <div class="sl-scope-row" id="saStreamlabsScopes" hidden></div>
+                            </div>
+                          </div>
+                          <div class="sl-oauth-actions">
+                            <button type="button" class="sa-sl-btn" id="btnConnectStreamlabs">
+                              <i class="fa-solid fa-plug"></i><span>StreamLabs OAuth2 Bağla</span>
+                            </button>
+                            <button type="button" class="sl-btn-demo" id="btnSaDemoStreamlabs" hidden>
+                              <i class="fa-solid fa-flask"></i><span>Demo Bağlan</span>
+                            </button>
+                          </div>
+                          <input type="hidden" id="saStreamlabsConnectedInput" name="streamlabs_connected" value="0">
+                        </div>
+
+                        <div class="sl-setup-banner" id="saSlSetupBanner" hidden>
+                          <div>
+                            <strong>Gerçek Streamlabs OAuth2 Kurulumu:</strong> <code>.env</code> dosyasına <code>STREAMLABS_CLIENT_ID</code> ve <code>STREAMLABS_CLIENT_SECRET</code> ekleyin. Streamlabs App Redirect URI: <code data-redirect-uri>http://localhost:3000/auth/streamlabs/callback</code>
+                          </div>
+                        </div>
+
+                        <div class="sa-guide-box" style="margin-top: 10px;">
+                          <div class="sa-guide-title" style="margin-bottom: 6px;">
+                            <svg class="icon"><use href="#i-info"></use></svg>
+                            <span>API Key Almadan StreamLabs OAuth2 Nasıl Çalışır?</span>
+                          </div>
+                          <p style="margin:0;color:#bcc4ce;font-size:.72rem;line-height:1.65;">
+                            <strong>StreamLabs OAuth2 Bağla</strong> butonuna tıkladığınızda resmi Streamlabs yetkilendirme penceresi açılır. Oturum açıp izinleri onayladığınızda tokenlar sunucumuzda AES-256 ile şifreli olarak saklanır. Yayıncı panelinizden hem bağış alertlerinizi özelleştirebilir hem de OBS ekranınıza anında deneme bağışı gönderebilirsiniz.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="field full"><hr class="divider" style="margin:4px 0;"></div>
+
+                      <div class="field">
+                        <label for="saMinDonation"><span>Minimum Bağış Tutarı <span class="req">*</span></span><span class="opt">En az 5 TL</span></label>
+                        <div class="amount-field">
+                          <input type="number" id="saMinDonation" name="min_donation" min="5" step="1" placeholder="Örn: 10" value="10" required style="min-height:48px;">
+                          <span class="currency">TL</span>
+                        </div>
+                        <div class="sa-donation-presets">
+                          <button type="button" class="sa-preset-chip is-active" data-donation-preset="10">10 TL</button>
+                          <button type="button" class="sa-preset-chip" data-donation-preset="25">25 TL</button>
+                          <button type="button" class="sa-preset-chip" data-donation-preset="50">50 TL</button>
+                          <button type="button" class="sa-preset-chip" data-donation-preset="100">100 TL</button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="saDonateSlug"><span>Donate Sayfanız <span class="req">*</span></span><span class="opt">Harf, rakam, - ve _</span></label>
+                        <div class="sa-donate-url-box" id="saDonateUrlBox">
+                          <span class="sa-donate-prefix">https://playsel.com/donate/</span>
+                          <input type="text" id="saDonateSlug" name="donate_slug" class="sa-donate-slug-input" placeholder="yayinciadi" maxlength="32" autocomplete="off" spellcheck="false">
+                          <span class="sa-donate-status-icon" id="saDonateStatusIcon" aria-hidden="true"><svg class="icon" style="width:18px;height:18px;"><use href="#i-check-plain"></use></svg></span>
+                        </div>
+                        <div class="sa-donate-hint" id="saDonateHint">
+                          <span>Önizleme: <strong id="saDonatePreview">https://playsel.com/donate/yayinciadi</strong></span>
+                          <span id="saDonateAvailability">En az 3 karakter girin</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sa-step-actions">
+                      <button type="button" class="secondary-button" id="btnStep2Back"><svg class="icon"><use href="#i-arrow-left"></use></svg><span>Önceki Adım</span></button>
+                      <button type="button" class="primary-button" id="btnStep2Next"><span>Devam Et</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+                    </div>
+                  </div>
+
+                  <!-- ADIM 3 -->
+                  <div class="sa-step-pane" data-step-pane="3" hidden>
+                    <div id="saReviewFlow">
+                      <div class="info-banner" style="margin-bottom: 16px;">
+                        <svg class="icon"><use href="#i-info"></use></svg>
+                        <div>Lütfen başvurunuzu göndermeden önce tüm bilgilerinizi kontrol edin.</div>
+                      </div>
+                      <div class="sa-review-wrap" id="saSummaryGrid"></div>
+                      <label class="sa-confirm-box" style="margin-top: 16px;">
+                        <input type="checkbox" id="saConfirmCheck" name="application_confirm">
+                        <span>Girdiğim tüm yayıncı, yayın kanalı, bağış ve sosyal medya bilgilerinin doğru olduğunu beyan ediyor; <strong>Playsell Yayıncı Programı</strong> başvuru koşullarını onaylıyorum.</span>
+                      </label>
+                      <div class="sa-step-actions">
+                        <button type="button" class="secondary-button" id="btnStep3Back"><svg class="icon"><use href="#i-arrow-left"></use></svg><span>Önceki Adım</span></button>
+                        <button type="submit" class="primary-button" id="btnFinalSubmit"><svg class="icon"><use href="#i-send"></use></svg><span>Başvuruyu Gönder</span></button>
+                      </div>
+                    </div>
+
+                    <div class="sa-submitted-card" id="saSubmittedState" hidden>
+                      <div class="sa-submitted-icon"><svg class="icon"><use href="#i-check-plain"></use></svg></div>
+                      <h3>Yayıncı Başvurunuz Alındı!</h3>
+                      <p>Başvurunuz inceleme sırasına alınmıştır. Yayıncı Paneli'nden Streamlabs alert ayarlarınızı düzenleyebilir ve deneme bağışı gönderebilirsiniz.</p>
+                      <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                        <button type="button" class="secondary-button" id="btnReviewAgain"><svg class="icon"><use href="#i-edit"></use></svg><span>Başvuruyu Görüntüle</span></button>
+                        <button type="button" class="primary-button" data-switch-view="streamer-panel"><svg class="icon"><use href="#i-tv"></use></svg><span>Yayıncı Paneline Geç</span></button>
+                      </div>
+                    </div>
+                  </div>
+
+                </form>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==================== VIEW 2: YAYINCI PANELİ ==================== -->
+          <section class="view" id="view-streamer-panel" data-view="streamer-panel" hidden>
+            <header class="page-hero">
+              <span class="hero-icon"><svg class="icon"><use href="#i-tv"></use></svg></span>
+              <div class="hero-copy">
+                <h1>Yayıncı Paneli</h1>
+                <p>Yayıncı profil ayarlarınızı, Streamlabs OAuth2 alert tasarımınızı, deneme bağışlarınızı ve sözleşme detaylarınızı yönetin.</p>
+              </div>
+            </header>
+
+            <!-- Yayıncı Paneli Alt Menü Butonları -->
+            <div class="sp-tab-bar" role="tablist" aria-label="Yayıncı Paneli Menü">
+              <button type="button" class="sp-tab-btn is-active" role="tab" aria-selected="true" data-sp-tab="settings">
+                <svg class="icon"><use href="#i-settings"></use></svg><span>Ayarlar</span>
+              </button>
+              <button type="button" class="sp-tab-btn" role="tab" aria-selected="false" data-sp-tab="alerts">
+                <svg class="icon"><use href="#i-bell"></use></svg><span>Streamlabs Alert &amp; Test</span>
+              </button>
+              <button type="button" class="sp-tab-btn" role="tab" aria-selected="false" data-sp-tab="donations">
+                <svg class="icon"><use href="#i-cash"></use></svg><span>Bağışlar</span>
+              </button>
+              <button type="button" class="sp-tab-btn" role="tab" aria-selected="false" data-sp-tab="contract">
+                <svg class="icon"><use href="#i-file"></use></svg><span>Sözleşme</span>
+              </button>
+            </div>
+
+            <!-- SEKME 1: AYARLAR -->
+            <div class="sp-tab-pane" data-sp-pane="settings">
+              <section class="panel">
+                <div class="panel-head">
+                  <h2 class="subheading"><svg class="icon"><use href="#i-edit"></use></svg><span>Yayıncı Bilgilerini Düzenle</span></h2>
+                </div>
+
+                <div class="panel-body">
+                  <div class="info-banner" style="margin-bottom: 18px;">
+                    <svg class="icon"><use href="#i-info"></use></svg>
+                    <div>Yayıncı profil bilgilerinizde yaptığınız değişiklikler kaydedildiğinde <strong>onay sürecine</strong> gönderilir. Streamlabs OAuth2 ve Alert ayarlarınız ise anında aktif olur.</div>
+                  </div>
+
+                  <div class="info-banner" id="spPendingBanner" hidden style="margin-bottom: 18px; background: rgba(255, 179, 0, 0.1); color: #ffd15b; border-color: rgba(255, 179, 0, 0.28);">
+                    <svg class="icon"><use href="#i-clock"></use></svg>
+                    <div><strong>Değişiklikleriniz onaya gönderildi.</strong> Ekibimiz inceledikten sonra yayıncı sayfanız otomatik olarak güncellenecektir.</div>
+                  </div>
+
+                  <form id="streamerPanelForm" action="/api/streamer/update" method="POST" enctype="multipart/form-data" novalidate>
+                    <div class="form-grid">
+                      <div class="field full">
+                        <label for="spNick"><span>Yayıncı Adı <span class="req">*</span></span><span class="opt">Yayınlarda kullandığınız takma ad</span></label>
+                        <input type="text" id="spNick" name="panel_streamer_nick" placeholder="Örn: BunnyMontana" value="BunnyMontana" required>
+                      </div>
+
+                      <div class="field full">
+                        <label for="spLogoInput"><span>Yayıncı Logosu <span class="req">*</span></span><span class="opt">PNG, JPG veya WEBP • Maks. 2MB</span></label>
+                        <div class="sa-logo-uploader" id="spLogoDropzone">
+                          <div class="sa-logo-preview" id="spLogoPreview"><svg class="icon" style="width:26px;height:26px;"><use href="#i-image"></use></svg></div>
+                          <div class="sa-logo-meta">
+                            <strong id="spLogoFileName">Logo Yükleyin veya Değiştirin</strong>
+                            <span>Profil sayfanızda ve yayıncı kartınızda görünecek kare logonuzu seçin.</span>
+                          </div>
+                          <div class="sa-logo-actions">
+                            <label for="spLogoInput" class="sa-upload-trigger" style="margin:0;cursor:pointer;"><svg class="icon" style="width:15px;height:15px;"><use href="#i-upload"></use></svg><span>Görsel Seç</span></label>
+                            <button type="button" class="sa-logo-remove" id="spLogoRemove" hidden>Kaldır</button>
+                          </div>
+                          <input type="file" id="spLogoInput" name="panel_streamer_logo" accept="image/png,image/jpeg,image/webp" hidden>
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <label for="spOfflineCoverInput"><span>Yayınınız kapalıyken sitede gösterilecek kapak görseli</span><span class="opt">16:9 • PNG, JPG, WEBP • Maks. 3MB</span></label>
+                        <div class="sa-cover-uploader" id="spCoverDropzone">
+                          <div class="sa-cover-preview" id="spCoverPreview"><span class="sa-cover-badge">Kapalı Yayın</span><svg class="icon" style="width:30px;height:30px;"><use href="#i-image"></use></svg></div>
+                          <div class="sa-cover-content">
+                            <div class="sa-logo-meta">
+                              <strong id="spCoverFileName">Kapalı Yayın Kapak Görseli (Thumbnail)</strong>
+                              <span>Canlı yayında olmadığınız zamanlarda kanalınızın vitrininde gösterilecek 16:9 kapak görselini yükleyin.</span>
+                            </div>
+                            <div class="sa-logo-actions">
+                              <label for="spOfflineCoverInput" class="sa-upload-trigger" style="margin:0;cursor:pointer;"><svg class="icon" style="width:15px;height:15px;"><use href="#i-upload"></use></svg><span>Kapak Görseli Seç</span></label>
+                              <button type="button" class="sa-logo-remove" id="spCoverRemove" hidden>Kaldır</button>
+                            </div>
+                          </div>
+                          <input type="file" id="spOfflineCoverInput" name="panel_offline_cover" accept="image/png,image/jpeg,image/webp" hidden>
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <div class="sa-section-label"><svg class="icon"><use href="#i-link"></use></svg><span>Yayın Platformu Bağlantıları</span></div>
+                      </div>
+
+                      <div class="field">
+                        <label for="spKick"><span>Kick Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix kick"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 3h5v6.5L14.5 3H20l-6.8 8.2L20.5 21H15l-6-7.8V21H4V3z"/></svg></span>
+                          <input type="url" id="spKick" name="panel_stream_kick" value="https://kick.com/bunnymontana">
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="spTwitch"><span>Twitch Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix twitch"><i class="fa-brands fa-twitch"></i></span>
+                          <input type="url" id="spTwitch" name="panel_stream_twitch" placeholder="https://twitch.tv/yayinciadi">
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="spYoutube"><span>YouTube Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix youtube"><i class="fa-brands fa-youtube"></i></span>
+                          <input type="url" id="spYoutube" name="panel_stream_youtube" placeholder="https://youtube.com/@yayinciadi">
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="spTiktok"><span>TikTok Yayın Linki</span></label>
+                        <div class="sa-input-icon-wrap">
+                          <span class="sa-input-prefix tiktok"><i class="fa-brands fa-tiktok"></i></span>
+                          <input type="url" id="spTiktok" name="panel_stream_tiktok" value="https://www.tiktok.com/@bunnymontanaofficial">
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <label for="spAbout"><span>Yayıncı Hakkımda <span class="req">*</span></span><span class="opt" id="spAboutCounter">0 / 500</span></label>
+                        <textarea id="spAbout" name="panel_streamer_about" maxlength="500">Her akşam 20:00'den itibaren Valorant, League of Legends ve sohbet yayınları yapıyorum. Topluluğumuza hoş geldiniz!</textarea>
+                      </div>
+
+                      <div class="field full">
+                        <div class="sa-social-grid">
+                          <div class="field">
+                            <label for="spInstagram"><span>Instagram</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap"><span class="sa-input-prefix instagram"><i class="fa-brands fa-instagram"></i></span><input type="url" id="spInstagram" name="panel_social_instagram" placeholder="https://instagram.com/yayinciadi"></div>
+                          </div>
+                          <div class="field">
+                            <label for="spTwitterX"><span>X (Twitter)</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap"><span class="sa-input-prefix x-social"><i class="fa-brands fa-x-twitter"></i></span><input type="url" id="spTwitterX" name="panel_social_x" placeholder="https://x.com/yayinciadi"></div>
+                          </div>
+                          <div class="field">
+                            <label for="spDiscord"><span>Discord Kanalı</span><span class="opt">Opsiyonel</span></label>
+                            <div class="sa-input-icon-wrap"><span class="sa-input-prefix discord"><i class="fa-brands fa-discord"></i></span><input type="url" id="spDiscord" name="panel_social_discord" placeholder="https://discord.gg/davetkodu"></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <div class="sa-cat-header">
+                          <div>
+                            <div class="sa-section-label" style="margin:0;"><svg class="icon"><use href="#i-gamepad"></use></svg><span>Yayın Yapılan Kategoriler <span class="req">*</span></span></div>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <span class="sa-cat-counter">Seçili: <strong id="spSelectedCount">0</strong></span>
+                            <div class="sa-cat-search"><svg class="icon"><use href="#i-search"></use></svg><input type="text" id="spCategorySearch" placeholder="Oyun ara..."></div>
+                          </div>
+                        </div>
+                        <div class="sa-cat-scroll" id="spCategoryScroll"><div class="sa-cat-grid" id="spCategoryGrid"></div></div>
+                        <input type="hidden" id="spSelectedCategoriesInput" name="panel_streamer_categories" value="">
+                      </div>
+
+                      <!-- Streamlabs Entegrasyonu (Canlı OAuth2 Senkronlu) -->
+                      <div class="field full">
+                        <hr class="divider" style="margin:6px 0;">
+                        <label>
+                          <span>Streamlabs Entegrasyonu (OAuth 2.0) <span class="req">*</span></span>
+                          <span class="opt">API Key gerekmeden otomatik bağlantı</span>
+                        </label>
+                        <div class="sa-sl-card" id="spStreamlabsCard">
+                          <div class="sa-sl-left">
+                            <div class="sa-sl-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="sa-sl-copy">
+                              <strong>
+                                <span>Streamlabs Hesabı</span>
+                                <span class="sa-sl-status" id="spStreamlabsStatus">Bağlı Değil</span>
+                              </strong>
+                              <small id="spStreamlabsSub">Streamlabs OAuth2 ile yetkilendirin.</small>
+                              <div class="sl-scope-row" id="spStreamlabsScopes" hidden></div>
+                            </div>
+                          </div>
+                          <div class="sl-oauth-actions">
+                            <button type="button" class="sl-btn-shortcut" id="btnSpOpenAlertStudio" hidden>
+                              <i class="fa-solid fa-sliders"></i><span>Alert &amp; Deneme Bağışı</span>
+                            </button>
+                            <button type="button" class="sa-sl-btn" id="btnPanelStreamlabs">
+                              <i class="fa-solid fa-plug"></i><span>StreamLabs OAuth2 Bağla</span>
+                            </button>
+                            <button type="button" class="sl-btn-demo" id="btnSpDemoStreamlabs" hidden>
+                              <i class="fa-solid fa-flask"></i><span>Demo Bağlan</span>
+                            </button>
+                          </div>
+                          <input type="hidden" id="spStreamlabsConnectedInput" name="panel_streamlabs_connected" value="0">
+                        </div>
+
+                        <div class="sl-setup-banner" id="spSlSetupBanner" hidden>
+                          <div>
+                            <strong>Gerçek Streamlabs OAuth2 için:</strong> <code>.env</code> dosyasına <code>STREAMLABS_CLIENT_ID</code> ve <code>STREAMLABS_CLIENT_SECRET</code> ekleyin. Redirect URI: <code data-redirect-uri>http://localhost:3000/auth/streamlabs/callback</code>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="spMinDonation"><span>Minimum Bağış Tutarı <span class="req">*</span></span><span class="opt">En az 5 TL</span></label>
+                        <div class="amount-field">
+                          <input type="number" id="spMinDonation" name="panel_min_donation" min="5" step="1" value="10" required style="min-height:48px;">
+                          <span class="currency">TL</span>
+                        </div>
+                        <div class="sa-donation-presets">
+                          <button type="button" class="sa-preset-chip is-active" data-sp-donation-preset="10">10 TL</button>
+                          <button type="button" class="sa-preset-chip" data-sp-donation-preset="25">25 TL</button>
+                          <button type="button" class="sa-preset-chip" data-sp-donation-preset="50">50 TL</button>
+                          <button type="button" class="sa-preset-chip" data-sp-donation-preset="100">100 TL</button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="spDonateSlug"><span>Donate Sayfanız <span class="req">*</span></span><span class="opt">Harf, rakam, - ve _</span></label>
+                        <div class="sa-donate-url-box is-valid" id="spDonateUrlBox">
+                          <span class="sa-donate-prefix">https://playsel.com/donate/</span>
+                          <input type="text" id="spDonateSlug" name="panel_donate_slug" class="sa-donate-slug-input" value="bunnymontana" maxlength="32" autocomplete="off" spellcheck="false">
+                          <span class="sa-donate-status-icon" id="spDonateStatusIcon"><svg class="icon" style="width:18px;height:18px;"><use href="#i-check-plain"></use></svg></span>
+                        </div>
+                        <div class="sa-donate-hint" id="spDonateHint">
+                          <span>Önizleme: <strong id="spDonatePreview">https://playsel.com/donate/bunnymontana</strong></span>
+                          <span id="spDonateAvailability" class="is-ok">Kullanılabilir</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sa-step-actions">
+                      <span style="font-size:.7rem;color:#7f8b96;">Kaydedilen profil değişiklikleri inceleme sonrası yayına alınır.</span>
+                      <button type="submit" class="primary-button" id="btnPanelSave"><svg class="icon"><use href="#i-send"></use></svg><span>Değişiklikleri Onaya Gönder</span></button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <!-- SEKME 2: STREAMLABS ALERT & DENEME BAĞIŞI STÜDYOSU -->
+            <div class="sp-tab-pane" data-sp-pane="alerts" hidden>
+              <!-- OAuth2 Bağlantı Kartı -->
+              <section class="panel" style="margin-bottom: 16px;">
+                <div class="panel-head" style="margin-bottom:12px;">
+                  <h2 class="subheading">
+                    <svg class="icon"><use href="#i-link"></use></svg>
+                    <span>Streamlabs OAuth2 Hesap Bağlantısı</span>
+                  </h2>
+                </div>
+                <div class="panel-body">
+                  <div class="sa-sl-card" id="studioStreamlabsCard">
+                    <div class="sa-sl-left">
+                      <div class="sa-sl-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+                      <div class="sa-sl-copy">
+                        <strong>
+                          <span>Streamlabs Hesabı</span>
+                          <span class="sa-sl-status" id="studioStreamlabsStatus">Bağlı Değil</span>
+                        </strong>
+                        <small id="studioStreamlabsSub">API anahtarı gerekmeden Streamlabs OAuth2 ile bağlanın.</small>
+                        <div class="sl-scope-row" id="studioStreamlabsScopes" hidden></div>
+                      </div>
+                    </div>
+                    <div class="sl-oauth-actions">
+                      <button type="button" class="sa-sl-btn" id="btnStudioStreamlabs">
+                        <i class="fa-solid fa-plug"></i><span>StreamLabs OAuth2 Bağla</span>
+                      </button>
+                      <button type="button" class="sl-btn-demo" id="btnStudioDemoStreamlabs" hidden>
+                        <i class="fa-solid fa-flask"></i><span>Demo OAuth2 ile Bağlan</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="sl-setup-banner" id="studioSlSetupBanner" hidden>
+                    <div>
+                      <strong>Canlı OBS / Streamlabs Bağlantısı:</strong> <code>.env</code> dosyasına <code>STREAMLABS_CLIENT_ID</code> ve <code>STREAMLABS_CLIENT_SECRET</code> eklediğinizde üstteki buton gerçek Streamlabs OAuth2 giriş penceresini açar. Redirect URI: <code data-redirect-uri>http://localhost:3000/auth/streamlabs/callback</code>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2 Sütunlu Alert Editörü + Canlı Önizleme & Deneme Bağışı -->
+              <div class="sl-studio-grid">
+                <!-- SOL SÜTUN: Alert Görünüm Ayarları -->
+                <section class="panel">
+                  <div class="panel-head">
+                    <h2 class="subheading">
+                      <svg class="icon"><use href="#i-bell"></use></svg>
+                      <span>Bağış Alert Ayarları</span>
+                    </h2>
+                  </div>
+                  <div class="panel-body">
+                    <div class="form-grid" style="grid-template-columns:1fr;gap:14px;">
+                      <div class="field">
+                        <label><span>Alert Tetikleme Modu</span><span class="opt">Streamlabs API v2.0</span></label>
+                        <div class="sl-mode-grid">
+                          <button type="button" class="sl-mode-card is-active" data-sl-mode="custom">
+                            <strong><i class="fa-solid fa-wand-magic-sparkles" style="color:#ffb300;"></i>Özel Playsell Alerti</strong>
+                            <small>Aşağıdaki mesaj, renk, GIF, ses ve süre ayarlarıyla Streamlabs Alert Box'ı tetikler.</small>
+                          </button>
+                          <button type="button" class="sl-mode-card" data-sl-mode="streamlabs_default">
+                            <strong><i class="fa-solid fa-bolt" style="color:#27c997;"></i>Streamlabs Varsayılanı</strong>
+                            <small>Streamlabs.com panelinizdeki mevcut varsayılan Alert Box tasarımını kullanır.</small>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div id="slCustomFieldsWrap" style="display:grid;gap:14px;transition:opacity .2s;">
+                        <div class="field">
+                          <label for="slMsgTemplate">
+                            <span>Alert Başlık Şablonu</span>
+                            <span class="opt">*kelime* vurgu rengi alır</span>
+                          </label>
+                          <input type="text" id="slMsgTemplate" value="*{name}* *{amount} {currency}* bağışladı!" maxlength="180">
+                          <div class="sl-token-row">
+                            <button type="button" class="sl-token-chip" data-sl-insert-token="*{name}*">+ *{name}*</button>
+                            <button type="button" class="sl-token-chip" data-sl-insert-token="*{amount} {currency}*">+ *{amount} {currency}*</button>
+                            <button type="button" class="sl-token-chip" data-sl-insert-token=" bağışladı!">+ bağışladı!</button>
+                          </div>
+                        </div>
+
+                        <div class="form-grid">
+                          <div class="field">
+                            <label for="slColorHex"><span>Vurgu Rengi</span><span class="opt">Vurgulu metin rengi</span></label>
+                            <div class="sl-color-wrap">
+                              <input type="color" id="slColorPicker" value="#ffb300" aria-label="Vurgu rengi seç">
+                              <input type="text" id="slColorHex" value="#ffb300" maxlength="7" placeholder="#ffb300">
+                            </div>
+                          </div>
+                          <div class="field">
+                            <label for="slCurrency"><span>Para Birimi</span></label>
+                            <select id="slCurrency">
+                              <option value="TRY" selected>TRY (₺ Türk Lirası)</option>
+                              <option value="USD">USD ($ Amerikan Doları)</option>
+                              <option value="EUR">EUR (€ Euro)</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div class="field">
+                          <label for="slDurationRange"><span>Ekranda Kalma Süresi</span><span class="opt">2 sn – 15 sn</span></label>
+                          <div class="sl-range-wrap">
+                            <input type="range" id="slDurationRange" min="2000" max="15000" step="500" value="6000">
+                            <span class="sl-range-val" id="slDurationVal">6.0 sn</span>
+                          </div>
+                        </div>
+
+                        <div class="field">
+                          <label for="slImageUrl"><span>Alert Görseli / GIF URL</span><span class="opt">Boş = Streamlabs varsayılanı</span></label>
+                          <input type="url" id="slImageUrl" placeholder="https://... (GIF, PNG veya WEBP)">
+                          <div class="sa-donation-presets">
+                            <button type="button" class="sa-preset-chip" data-sl-img-preset="">Streamlabs Varsayılanı</button>
+                            <button type="button" class="sa-preset-chip" data-sl-img-preset="https://cdn1.playsel.com/uploads/cdn-gallery/general/cdn_6accf610345499.09072644.webp">Playsell Logo</button>
+                            <button type="button" class="sa-preset-chip" data-sl-img-preset="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">Kutlama GIF</button>
+                          </div>
+                        </div>
+
+                        <div class="field">
+                          <label for="slSoundUrl"><span>Alert Sesi URL (.mp3 / .ogg)</span><span class="opt">Boş = Streamlabs varsayılanı</span></label>
+                          <div class="sl-inline-input">
+                            <input type="url" id="slSoundUrl" placeholder="https://.../alert.mp3">
+                            <button type="button" class="secondary-button" id="btnTestAlertSound" style="min-height:44px;padding:0 13px;white-space:nowrap;">
+                              <i class="fa-solid fa-volume-high"></i><span>Dinle</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <label class="sa-confirm-box" style="padding:11px 13px;">
+                          <input type="checkbox" id="slShowUserMsg" checked>
+                          <span><strong>Bağışçı mesajını Alert Box'ta göster</strong></span>
+                        </label>
+                      </div>
+
+                      <div class="sa-step-actions" style="margin-top:6px;padding-top:14px;">
+                        <span style="font-size:.69rem;color:#7f8b96;">Ayarlar sunucuda saklanır ve her bağışta uygulanır.</span>
+                        <button type="button" class="primary-button" id="btnSaveAlertSettings">
+                          <svg class="icon"><use href="#i-check-plain"></use></svg><span>Alert Ayarlarını Kaydet</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- SAĞ SÜTUN: Canlı Önizleme + Deneme Bağışı Gönder -->
+                <div class="sl-studio-col">
+                  <!-- Canlı OBS Önizleme -->
+                  <section class="panel">
+                    <div class="panel-head" style="margin-bottom:12px;">
+                      <h2 class="subheading">
+                        <svg class="icon"><use href="#i-tv"></use></svg>
+                        <span>Canlı Alert Box Önizlemesi</span>
+                      </h2>
+                      <button type="button" class="secondary-button" id="btnReplayAlertPreview" style="min-height:34px;padding:0 12px;font-size:.71rem;">
+                        <i class="fa-solid fa-play"></i><span>Önizlemeyi Oynat</span>
+                      </button>
+                    </div>
+                    <div class="sl-preview-stage">
+                      <div class="sl-preview-topbar">
+                        <span class="sl-live-dot">OBS Browser Source Simülasyonu</span>
+                        <span class="sa-sl-status" id="slPreviewDurBadge">6.0 sn</span>
+                      </div>
+                      <div class="sl-alert-box" id="slPreviewBox">
+                        <div class="sl-alert-media" id="slPreviewMedia"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="sl-alert-headline" id="slPreviewHeadline"><span style="color:#ffb300;">PlaysellTest</span> <span style="color:#ffb300;">50 TRY</span> bağışladı!</div>
+                        <div class="sl-alert-user-msg" id="slPreviewUserMsg">Playsell üzerinden deneme bağışı! Alert Box çalışıyor.</div>
+                        <div class="sl-alert-timer-track"><div class="sl-alert-timer-fill" id="slPreviewTimerFill"></div></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Deneme Bağışı Gönderme Paneli -->
+                  <section class="panel">
+                    <div class="panel-head" style="margin-bottom:12px;">
+                      <h2 class="subheading">
+                        <svg class="icon"><use href="#i-send"></use></svg>
+                        <span>Deneme Bağışı Gönder</span>
+                      </h2>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-grid" style="gap:12px;">
+                        <div class="field">
+                          <label for="slTestDonor"><span>Gönderen Adı</span></label>
+                          <input type="text" id="slTestDonor" value="PlaysellTest" maxlength="25" placeholder="Örn: Kaan_TR">
+                        </div>
+                        <div class="field">
+                          <label for="slTestAmount"><span>Deneme Tutarı</span></label>
+                          <input type="number" id="slTestAmount" value="50" min="1" max="100000" step="1">
+                        </div>
+                        <div class="field full">
+                          <div class="sa-donation-presets" style="margin-top:0;">
+                            <button type="button" class="sa-preset-chip" data-sl-test-amount="10">10</button>
+                            <button type="button" class="sa-preset-chip is-active" data-sl-test-amount="50">50</button>
+                            <button type="button" class="sa-preset-chip" data-sl-test-amount="100">100</button>
+                            <button type="button" class="sa-preset-chip" data-sl-test-amount="250">250</button>
+                          </div>
+                        </div>
+                        <div class="field full">
+                          <label for="slTestMessage"><span>Bağış Mesajı</span></label>
+                          <input type="text" id="slTestMessage" value="Playsell üzerinden deneme bağışı! Alert Box çalışıyor." maxlength="255">
+                        </div>
+                        <div class="field full">
+                          <label><span>Gönderim Yöntemi</span></label>
+                          <div class="sl-sendtype-row">
+                            <button type="button" class="sl-sendtype-btn is-active" data-sl-sendtype="alert">
+                              <strong>Sadece Test Alerti</strong>
+                              <small>Gelir istatistiğini etkilemez</small>
+                            </button>
+                            <button type="button" class="sl-sendtype-btn" data-sl-sendtype="donation">
+                              <strong>Deneme Bağışı</strong>
+                              <small>Kayıt + Varsayılan Alert</small>
+                            </button>
+                            <button type="button" class="sl-sendtype-btn" data-sl-sendtype="both">
+                              <strong>Kayıt + Özel Alert</strong>
+                              <small>İkisi birlikte gönderilir</small>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="field full" style="margin-top:4px;">
+                          <button type="button" class="primary-button" id="btnSendTestDonation" style="width:100%;min-height:46px;">
+                            <i class="fa-solid fa-paper-plane"></i><span>Deneme Bağışı Gönder</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- Son Test Gönderim Logları -->
+              <section class="panel" style="margin-top:16px;">
+                <div class="panel-head" style="margin-bottom:12px;">
+                  <h2 class="subheading">
+                    <svg class="icon"><use href="#i-history"></use></svg>
+                    <span>Son Deneme Bağışı &amp; Alert Logları</span>
+                  </h2>
+                </div>
+                <div class="sl-log-list" id="slTestLogsList"></div>
+              </section>
+            </div>
+
+            <!-- SEKME 3: BAĞIŞLAR -->
+            <div class="sp-tab-pane" data-sp-pane="donations" hidden>
+              <div class="sp-stats-grid">
+                <div class="sp-stat-card">
+                  <span class="sp-stat-label"><svg class="icon"><use href="#i-wallet"></use></svg>Toplam Bağış</span>
+                  <span class="sp-stat-value is-gold" id="spStatTotalDonation">4.825,00 ₺</span>
+                </div>
+                <div class="sp-stat-card">
+                  <span class="sp-stat-label"><svg class="icon"><use href="#i-cash"></use></svg>Bu Ay Gelen</span>
+                  <span class="sp-stat-value is-green">1.240,00 ₺</span>
+                </div>
+                <div class="sp-stat-card">
+                  <span class="sp-stat-label"><svg class="icon"><use href="#i-history"></use></svg>Bağış Adedi</span>
+                  <span class="sp-stat-value" id="spStatCountDonation">68 Bağış</span>
+                </div>
+              </div>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <h2 class="subheading"><svg class="icon"><use href="#i-cash"></use></svg><span>Geçmiş Bağışlar</span></h2>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="secondary-button" id="btnSyncStreamlabsDonations" style="min-height:36px;padding:0 12px;font-size:.72rem;">
+                      <i class="fa-solid fa-rotate"></i><span>Streamlabs'ten Yenile</span>
+                    </button>
+                    <div class="sa-cat-search" style="width: 240px;">
+                      <svg class="icon"><use href="#i-search"></use></svg>
+                      <input type="text" id="spDonationSearch" placeholder="Gönderen veya mesaj ara...">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel-body">
+                  <div class="sp-table-wrap">
+                    <table class="sp-table" id="spDonationsTable">
+                      <thead>
+                        <tr>
+                          <th>Bağış No</th>
+                          <th>Gönderen</th>
+                          <th>Bağış Mesajı</th>
+                          <th>Tutar</th>
+                          <th>Tarih</th>
+                          <th>Durum</th>
+                        </tr>
+                      </thead>
+                      <tbody id="spDonationsBody">
+                        <tr>
+                          <td data-label="Bağış No" style="color:#d6b85d;font-weight:700;">#DN-4892</td>
+                          <td data-label="Gönderen"><span class="sp-donor-name">Kaan_TR</span></td>
+                          <td data-label="Bağış Mesajı"><span class="sp-donor-msg">Harika yayın abi, clutch efsaneydi! Başarılar.</span></td>
+                          <td data-label="Tutar"><span class="sp-amount-pos">+250,00 ₺</span></td>
+                          <td data-label="Tarih" style="color:#8c97a4;white-space:nowrap;">24.11.2026 01:42</td>
+                          <td data-label="Durum"><span class="sp-badge-done">Tamamlandı</span></td>
+                        </tr>
+                        <tr>
+                          <td data-label="Bağış No" style="color:#d6b85d;font-weight:700;">#DN-4889</td>
+                          <td data-label="Gönderen"><span class="sp-donor-name">EceM_GG</span></td>
+                          <td data-label="Bağış Mesajı"><span class="sp-donor-msg">Bir kahve benden, iyi yayınlar :)</span></td>
+                          <td data-label="Tutar"><span class="sp-amount-pos">+50,00 ₺</span></td>
+                          <td data-label="Tarih" style="color:#8c97a4;white-space:nowrap;">23.11.2026 23:18</td>
+                          <td data-label="Durum"><span class="sp-badge-done">Tamamlandı</span></td>
+                        </tr>
+                        <tr>
+                          <td data-label="Bağış No" style="color:#d6b85d;font-weight:700;">#DN-4874</td>
+                          <td data-label="Gönderen"><span class="sp-donor-name">DarkValkyrie</span></td>
+                          <td data-label="Bağış Mesajı"><span class="sp-donor-msg">Sonraki maç Jett oyna lütfen!</span></td>
+                          <td data-label="Tutar"><span class="sp-amount-pos">+100,00 ₺</span></td>
+                          <td data-label="Tarih" style="color:#8c97a4;white-space:nowrap;">22.11.2026 21:55</td>
+                          <td data-label="Durum"><span class="sp-badge-done">Tamamlandı</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- SEKME 4: SÖZLEŞME -->
+            <div class="sp-tab-pane" data-sp-pane="contract" hidden>
+              <div class="sp-stats-grid cols-4">
+                <div class="sp-stat-card"><span class="sp-stat-label"><svg class="icon"><use href="#i-calendar"></use></svg>Sözleşme Başlangıcı</span><span class="sp-stat-value">01.08.2026</span></div>
+                <div class="sp-stat-card"><span class="sp-stat-label"><svg class="icon"><use href="#i-calendar"></use></svg>Sözleşme Bitişi</span><span class="sp-stat-value">01.08.2027</span></div>
+                <div class="sp-stat-card"><span class="sp-stat-label"><svg class="icon"><use href="#i-wallet"></use></svg>Aylık Ödeme</span><span class="sp-stat-value is-gold">8.000 ₺</span></div>
+                <div class="sp-stat-card"><span class="sp-stat-label"><svg class="icon"><use href="#i-check-plain"></use></svg>Ödeme Durumu</span><span class="sp-stat-value is-green">4 / 12 Ay</span></div>
+              </div>
+
+              <section class="panel">
+                <div class="panel-head"><h2 class="subheading"><svg class="icon"><use href="#i-file"></use></svg><span>Sözleşme Ödeme Takvimi (1 Yıllık)</span></h2></div>
+                <div class="panel-body">
+                  <div class="sp-contract-box">
+                    <div class="sp-contract-box-head">
+                      <span style="font-size:.74rem;color:#c7cfd9;font-weight:600;">Aylık Ödeme Planı (12 Ay × 8.000₺)</span>
+                      <div class="sp-contract-legend">
+                        <span><i class="sp-legend-dot paid"></i>Ödendi (4 Ay)</span>
+                        <span><i class="sp-legend-dot upcoming"></i>Planlanan (8 Ay)</span>
+                      </div>
+                    </div>
+                    <div class="sp-months-row">
+                      <div class="sp-month-box is-paid"><span class="sp-month-num">1. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Ödendi</span></div>
+                      <div class="sp-month-box is-paid"><span class="sp-month-num">2. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Ödendi</span></div>
+                      <div class="sp-month-box is-paid"><span class="sp-month-num">3. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Ödendi</span></div>
+                      <div class="sp-month-box is-paid"><span class="sp-month-num">4. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Ödendi</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">5. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">6. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">7. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">8. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">9. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">10. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">11. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                      <div class="sp-month-box"><span class="sp-month-num">12. Ay</span><span class="sp-month-amt">8.000₺</span><span class="sp-month-state">Bekliyor</span></div>
+                    </div>
+                  </div>
+                  <div class="sp-perks-grid">
+                    <div class="sp-perk-card">
+                      <div class="sp-perk-head"><span class="sp-perk-title"><svg class="icon"><use href="#i-link"></use></svg><span>Referans Linkiniz</span></span></div>
+                      <div class="sp-copy-row">
+                        <div class="sp-copy-box" id="spRefLinkVal">https://playsel.com/ref/bunnymontana</div>
+                        <button type="button" class="sp-copy-btn" data-copy-target="spRefLinkVal" data-copy-label="Referans linki"><svg class="icon" style="width:14px;height:14px;"><use href="#i-copy"></use></svg><span>Kopyala</span></button>
+                      </div>
+                      <p class="sp-perk-note">Bu bağlantıyı yayın açıklamalarınıza ekleyerek takipçilerinizi Playsell'e yönlendirebilirsiniz.</p>
+                    </div>
+                    <div class="sp-perk-card">
+                      <div class="sp-perk-head">
+                        <span class="sp-perk-title"><svg class="icon"><use href="#i-ticket"></use></svg><span>Tanımlı İndirim Kuponunuz</span></span>
+                        <span class="sp-discount-pill">%5 İndirim</span>
+                      </div>
+                      <div class="sp-copy-row">
+                        <div class="sp-copy-box" id="spCouponVal" style="color:#ffd15b;letter-spacing:.08em;">BUNNY5</div>
+                        <button type="button" class="sp-copy-btn" data-copy-target="spCouponVal" data-copy-label="İndirim kuponu"><svg class="icon" style="width:14px;height:14px;"><use href="#i-copy"></use></svg><span>Kopyala</span></button>
+                      </div>
+                      <p class="sp-perk-note">Takipçileriniz sepet aşamasında bu kupon kodunu kullanarak <strong>%5 indirim</strong> kazanır.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <!-- Toast -->
+      <div class="toast" id="saToast" role="status" aria-live="polite"></div>
+
+      <!-- FOOTER -->
+      <footer class="footer" id="footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <div class="footer-logo">
+                <a href="https://playsel.com/tr-TR"><img src="https://cdn1.playsel.com/uploads/cdn-gallery/general/cdn_6accf610345499.09072644.webp" alt="Playsell" class="ps-footer-logo"></a>
+              </div>
+              <div class="footer-company-info">
+                <div class="footer-company-item"><i class="fa-solid fa-building-shield"></i><div><span class="company-label">Unvan:</span><span class="company-val">Playsel Elektronik Ticaret Limited Şirketi</span></div></div>
+                <div class="footer-company-item"><i class="fa-solid fa-location-dot"></i><div><span class="company-label">Adres:</span><span class="company-val">Adalet Mh, Anadolu Cd. No 41/1 İç Kapı No: 1402 My Plaza - Bayraklı / İzmir</span></div></div>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h4>Popüler Oyunlar</h4>
+              <ul>
+                <li><a href="https://playsel.com/tr-TR/league-of-legends-rp">LoL RP</a></li>
+                <li><a href="https://playsel.com/tr-TR/valorant-vp">Valorant VP</a></li>
+                <li><a href="https://playsel.com/tr-TR/pubg-mobile-uc">PUBG Mobile UC</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Kurumsal</h4>
+              <ul>
+                <li><a href="https://playsel.com/tr-TR/contact">İletişim</a></li>
+                <li><a href="https://playsel.com/tr-TR/about-us">Hakkımızda</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom"><p>©Playsell Tüm hakları saklıdır.</p></div>
+        </div>
+      </footer>
+      <style>
+        .footer-company-info { margin: 16px 0 22px; padding: 12px 14px; background: linear-gradient(145deg, rgba(35, 36, 47, 0.6), rgba(22, 25, 32, 0.6)); border: 1px solid rgba(255, 179, 0, 0.14); border-radius: 10px; display: flex; flex-direction: column; gap: 9px; max-width: 420px; }
+        .footer-company-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: #94a3b8; }
+        .footer-company-item i { color: #ffb800; font-size: 13px; margin-top: 3px; flex-shrink: 0; }
+        .footer-company-item .company-label { font-weight: 600; color: #e2e8f0; margin-right: 4px; }
+        .footer-company-item .company-val { color: #cbd5e1; }
+      </style>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const streamerView = document.getElementById("view-streamer");
+      if (streamerView) {
+        requestAnimationFrame(() => requestAnimationFrame(() => streamerView.classList.add("is-ready")));
+      }
+
+      const drawer = document.getElementById("psdDrawer");
+      const backdrop = document.getElementById("psdBackdrop");
+      const closeBtn = document.getElementById("psdCloseBtn");
+      function openDrawer() { if (!drawer || !backdrop) return; drawer.classList.add("is-open"); backdrop.classList.add("is-open"); document.body.classList.add("psd-open"); }
+      function closeDrawer() { if (!drawer || !backdrop) return; drawer.classList.remove("is-open"); backdrop.classList.remove("is-open"); document.body.classList.remove("psd-open"); }
+      if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("click", function (e) {
+        if (e.target.closest('[data-open-account-drawer="true"]')) { e.preventDefault(); openDrawer(); }
+      });
+
+      const mobileToggle = document.getElementById("profile-menu-toggle");
+      const accountNav = document.getElementById("account-nav");
+      if (mobileToggle && accountNav) {
+        mobileToggle.addEventListener("click", function () {
+          if (!window.matchMedia("(max-width: 850px)").matches) return;
+          const isOpen = !accountNav.classList.contains("show-menus");
+          accountNav.classList.toggle("show-menus", isOpen);
+          mobileToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      const toastEl = document.getElementById("saToast");
+      let toastTimer = null;
+      function showToast(message, type) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove("is-error", "is-success");
+        if (type === "error") toastEl.classList.add("is-error");
+        if (type === "success") toastEl.classList.add("is-success");
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3600);
+      }
+      window.__playsellShowToast = showToast;
+
+      const GAME_CATEGORIES = [
+        { id: "valorant-vp", name: "Valorant", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a341460ab870.webp", color: "#ff4655" },
+        { id: "league-of-legends-rp", name: "League Of Legends", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a34153171a61.webp", color: "#c89b3c" },
+        { id: "pubg-mobile", name: "PUBG Mobile", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a3413ad9f04f.webp", color: "#f2a900" },
+        { id: "mobile-legends-bang-bang", name: "Mobile Legends: Bang Bang", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a34143add06e.webp", color: "#3b82f6" },
+        { id: "metin2-ep", name: "Metin2", img: "https://cdn1.playsel.com/uploads/categories/thumb_6ae2fddf061352.40306748.webp", color: "#b8432e" },
+        { id: "roblox-robux", name: "Roblox", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a46741245bea.webp", color: "#94a3b8" },
+        { id: "free-fire-elmas", name: "Free Fire", img: "https://cdn1.playsel.com/uploads/categories/thumb_6abcf9e33b6e90.59833246.webp", color: "#f97316" },
+        { id: "fc-mobile", name: "FC Mobile", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a46776adfa1d.webp", color: "#10b981" },
+        { id: "wild-rift-vahsi-cekirdek", name: "Wild Rift", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a34156de6bbc.webp", color: "#0ea5e9" },
+        { id: "black-desert-acoin", name: "Black Desert", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a467399bdafd.webp", color: "#d4a853" },
+        { id: "marvel-rivals", name: "Marvel Rivals", img: "https://cdn1.playsel.com/uploads/categories/thumb_6a4672099f527.webp", color: "#e11d48" },
+        { id: "grand-theft-auto-vi", name: "Grand Theft Auto VI", img: "https://cdn1.playsel.com/uploads/categories/thumb_6afceb27be0573.99401259.webp", color: "#ec4899" }
+      ];
+
+      function makeFallbackCover(name, accentColor) {
+        const safeName = name.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="285" height="380"><rect width="285" height="380" fill="${accentColor}"/><text x="50%" y="50%" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${safeName}</text></svg>`);
+      }
+
+      const selectedCategories = new Set();
+      const catGrid = document.getElementById("saCategoryGrid");
+      const catSearch = document.getElementById("saCategorySearch");
+      const selectedCountEl = document.getElementById("saSelectedCount");
+      const selectedHiddenInput = document.getElementById("saSelectedCategoriesInput");
+
+      function renderCatList(gridEl, setRef, countEl, hiddenEl, filterText) {
+        if (!gridEl) return;
+        const q = (filterText || "").trim().toLocaleLowerCase("tr-TR");
+        gridEl.innerHTML = "";
+        const filtered = GAME_CATEGORIES.filter(g => !q || g.name.toLocaleLowerCase("tr-TR").includes(q));
+        if (!filtered.length) {
+          gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7f8b96;font-size:.76rem;">Oyun bulunamadı.</div>`;
+          return;
+        }
+        filtered.forEach(game => {
+          const isSelected = setRef.has(game.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sa-game-card" + (isSelected ? " is-selected" : "");
+          btn.innerHTML = `<div class="sa-game-cover"><img src="${game.img}" alt="${game.name}"><span class="sa-game-check"><svg class="icon"><use href="#i-check-plain"></use></svg></span><span class="sa-game-title">${game.name}</span></div>`;
+          btn.querySelector("img").onerror = function () { this.onerror = null; this.src = makeFallbackCover(game.name, game.color); };
+          btn.addEventListener("click", () => {
+            if (setRef.has(game.id)) { setRef.delete(game.id); btn.classList.remove("is-selected"); }
+            else { setRef.add(game.id); btn.classList.add("is-selected"); }
+            if (countEl) countEl.textContent = String(setRef.size);
+            if (hiddenEl) hiddenEl.value = Array.from(setRef).join(",");
+          });
+          gridEl.appendChild(btn);
+        });
+        if (countEl) countEl.textContent = String(setRef.size);
+        if (hiddenEl) hiddenEl.value = Array.from(setRef).join(",");
+      }
+
+      renderCatList(catGrid, selectedCategories, selectedCountEl, selectedHiddenInput, "");
+      if (catSearch) catSearch.addEventListener("input", () => renderCatList(catGrid, selectedCategories, selectedCountEl, selectedHiddenInput, catSearch.value));
+
+      const spSelectedCategories = new Set(["valorant-vp", "league-of-legends-rp"]);
+      const spCatGrid = document.getElementById("spCategoryGrid");
+      const spCatSearch = document.getElementById("spCategorySearch");
+      renderCatList(spCatGrid, spSelectedCategories, document.getElementById("spSelectedCount"), document.getElementById("spSelectedCategoriesInput"), "");
+      if (spCatSearch) spCatSearch.addEventListener("input", () => renderCatList(spCatGrid, spSelectedCategories, document.getElementById("spSelectedCount"), document.getElementById("spSelectedCategoriesInput"), spCatSearch.value));
+
+      let uploadedLogoDataUrl = "";
+      function bindImageUploader(opts) {
+        const input = document.getElementById(opts.inputId);
+        const preview = document.getElementById(opts.previewId);
+        const fileNameEl = document.getElementById(opts.fileNameId);
+        const removeBtn = document.getElementById(opts.removeId);
+        if (!input || !preview) return;
+        input.addEventListener("change", function () {
+          const file = this.files && this.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            if (opts.onLoad) opts.onLoad(ev.target.result);
+            preview.innerHTML = (opts.badgeHtml || "") + `<img src="${ev.target.result}" alt="${opts.alt}">`;
+            preview.classList.add("has-image");
+            if (fileNameEl) fileNameEl.textContent = file.name;
+            if (removeBtn) removeBtn.hidden = false;
+          };
+          reader.readAsDataURL(file);
+        });
+        if (removeBtn) {
+          removeBtn.addEventListener("click", () => {
+            if (opts.onLoad) opts.onLoad("");
+            input.value = "";
+            preview.innerHTML = (opts.badgeHtml || "") + `<svg class="icon" style="width:${opts.iconSize}px;height:${opts.iconSize}px;"><use href="#i-image"></use></svg>`;
+            preview.classList.remove("has-image");
+            if (fileNameEl) fileNameEl.textContent = opts.defaultTitle;
+            removeBtn.hidden = true;
+          });
+        }
+      }
+      bindImageUploader({ inputId: "saLogoInput", previewId: "saLogoPreview", fileNameId: "saLogoFileName", removeId: "saLogoRemove", iconSize: 26, alt: "Logo", defaultTitle: "Logo Yükleyin", onLoad: v => { uploadedLogoDataUrl = v; } });
+      bindImageUploader({ inputId: "spLogoInput", previewId: "spLogoPreview", fileNameId: "spLogoFileName", removeId: "spLogoRemove", iconSize: 26, alt: "Logo", defaultTitle: "Logo Yükleyin veya Değiştirin" });
+      bindImageUploader({ inputId: "spOfflineCoverInput", previewId: "spCoverPreview", fileNameId: "spCoverFileName", removeId: "spCoverRemove", iconSize: 30, alt: "Kapak", badgeHtml: '<span class="sa-cover-badge">Kapalı Yayın</span>', defaultTitle: "Kapalı Yayın Kapak Görseli (Thumbnail)" });
+
+      const aboutTextarea = document.getElementById("saAbout");
+      const aboutCounter = document.getElementById("saAboutCounter");
+      if (aboutTextarea && aboutCounter) aboutTextarea.addEventListener("input", () => { aboutCounter.textContent = `${aboutTextarea.value.length} / 500`; });
+      const spAbout = document.getElementById("spAbout");
+      const spAboutCounter = document.getElementById("spAboutCounter");
+      if (spAbout && spAboutCounter) {
+        spAboutCounter.textContent = `${spAbout.value.length} / 500`;
+        spAbout.addEventListener("input", () => { spAboutCounter.textContent = `${spAbout.value.length} / 500`; });
+      }
+
+      function bindPresets(selector, inputId) {
+        const input = document.getElementById(inputId);
+        const chips = document.querySelectorAll(selector);
+        chips.forEach(c => c.addEventListener("click", () => {
+          if (input) input.value = c.getAttribute(selector.slice(1, -1));
+          chips.forEach(x => x.classList.toggle("is-active", x === c));
+        }));
+      }
+      bindPresets("[data-donation-preset]", "saMinDonation");
+      bindPresets("[data-sp-donation-preset]", "spMinDonation");
+
+      function sanitizeDonateSlug(raw) {
+        const trMap = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "Ç": "c", "Ğ": "g", "İ": "i", "Ö": "o", "Ş": "s", "Ü": "u" };
+        return String(raw || "").replace(/[çğıöşüÇĞİÖŞÜ]/g, ch => trMap[ch] || ch).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-_]/g, "").slice(0, 32);
+      }
+
+      function bindSlug(inputId, boxId, previewId, availId) {
+        const input = document.getElementById(inputId);
+        const box = document.getElementById(boxId);
+        const preview = document.getElementById(previewId);
+        const avail = document.getElementById(availId);
+        function update() {
+          if (!input || !box) return false;
+          const clean = sanitizeDonateSlug(input.value);
+          if (input.value !== clean) input.value = clean;
+          if (preview) preview.textContent = "https://playsel.com/donate/" + (clean || "yayinciadi");
+          box.classList.remove("is-valid", "is-invalid");
+          if (!clean || clean.length < 3) {
+            if (clean) box.classList.add("is-invalid");
+            if (avail) { avail.className = clean ? "is-err" : ""; avail.textContent = "En az 3 karakter olmalıdır"; }
+            return false;
+          }
+          box.classList.add("is-valid");
+          if (avail) { avail.className = "is-ok"; avail.textContent = "Kullanılabilir"; }
+          return true;
+        }
+        if (input) input.addEventListener("input", update);
+        return update;
+      }
+      const updateSaSlug = bindSlug("saDonateSlug", "saDonateUrlBox", "saDonatePreview", "saDonateAvailability");
+      const updateSpSlug = bindSlug("spDonateSlug", "spDonateUrlBox", "spDonatePreview", "spDonateAvailability");
+
+      // Multi-step wizard
+      let currentStep = 1;
+      const stepMeta = {
+        1: { pct: 33.33, pctLabel: "%33", title: "Yayıncı & Profil Bilgileri", heading: "1. Adım — Yayıncı, Profil ve Kategori Bilgileri" },
+        2: { pct: 66.66, pctLabel: "%66", title: "Bağış, Streamlabs OAuth2 & Donate Linki", heading: "2. Adım — Bağış, Streamlabs OAuth2 ve Donate Sayfanız" },
+        3: { pct: 100, pctLabel: "%100", title: "Başvuru Kontrolü", heading: "3. Adım — Başvuru Kontrolü ve Gönderim" }
+      };
+
+      function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function validateStep1() {
+        if (!document.getElementById("saNick").value.trim()) { showToast("Lütfen yayıncı adınızı girin.", "error"); return false; }
+        const ch = ["saKick", "saTwitch", "saYoutube", "saTiktok"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+        if (!ch.length) { showToast("Lütfen en az bir yayın platformu linki girin.", "error"); return false; }
+        if (!document.getElementById("saAbout").value.trim()) { showToast("Lütfen yayıncı hakkımda alanını doldurun.", "error"); return false; }
+        if (!selectedCategories.size) { showToast("Lütfen en az bir yayın kategorisi seçin.", "error"); return false; }
+        return true;
+      }
+
+      function validateStep2() {
+        if (Number(document.getElementById("saMinDonation").value) < 5) { showToast("Minimum bağış tutarı en az 5 TL olmalıdır.", "error"); return false; }
+        if (!window.__playsellStreamlabsConnected) { showToast("Lütfen StreamLabs OAuth2 (veya Demo) ile hesabınızı bağlayın.", "error"); return false; }
+        if (!updateSaSlug()) { showToast("Lütfen geçerli bir donate linki oluşturun.", "error"); return false; }
+        return true;
+      }
+
+      function buildSummary() {
+        const nick = document.getElementById("saNick").value.trim() || "—";
+        const minDonation = document.getElementById("saMinDonation").value.trim() || "—";
+        const slug = document.getElementById("saDonateSlug").value.trim();
+        const connected = Boolean(window.__playsellStreamlabsConnected);
+        document.getElementById("saSummaryGrid").innerHTML = `
+          <div class="sa-review-hero">
+            <div class="sa-review-logo">${uploadedLogoDataUrl ? `<img src="${uploadedLogoDataUrl}" alt="">` : escapeHtml(nick.slice(0, 2).toUpperCase())}</div>
+            <div class="sa-review-hero-info"><h3>${escapeHtml(nick)}</h3><p>${selectedCategories.size} kategori seçildi • Streamlabs OAuth2 ${connected ? "Bağlı" : "Bağlı Değil"}</p></div>
+            <span class="sa-review-badge">Min. Bağış: ${escapeHtml(minDonation)} TL</span>
+          </div>
+          <div class="sa-review-section">
+            <div class="sa-review-section-body">
+              <div class="sa-summary-grid">
+                <div class="sa-summary-item"><small>Streamlabs OAuth2</small><strong style="color:${connected ? "#49d4a3" : "#ff806e"};">${connected ? "Yetkilendirildi (API Key Gerekmez)" : "Bağlı Değil"}</strong></div>
+                <div class="sa-summary-item"><small>Donate Sayfanız</small><strong style="color:#f0d37c;">https://playsel.com/donate/${escapeHtml(slug)}</strong></div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        const meta = stepMeta[step];
+        document.getElementById("saStepPill").textContent = `Adım ${step} / 3`;
+        document.getElementById("saStepTitle").textContent = meta.title;
+        document.getElementById("saProgressPct").textContent = meta.pctLabel;
+        document.getElementById("saProgressFill").style.width = `${meta.pct}%`;
+        document.getElementById("saPanelHeadingText").textContent = meta.heading;
+        document.querySelectorAll("[data-step-pane]").forEach(p => { p.hidden = Number(p.getAttribute("data-step-pane")) !== step; });
+        document.querySelectorAll("[data-step-nav]").forEach(b => {
+          const s = Number(b.getAttribute("data-step-nav"));
+          b.classList.toggle("is-active", s === step);
+          b.classList.toggle("is-done", s < step);
+        });
+        if (step === 2 && !document.getElementById("saDonateSlug").value.trim()) {
+          document.getElementById("saDonateSlug").value = sanitizeDonateSlug(document.getElementById("saNick").value);
+          updateSaSlug();
+        }
+        if (step === 3) buildSummary();
+      }
+
+      document.getElementById("btnStep1Next").addEventListener("click", () => { if (validateStep1()) goToStep(2); });
+      document.getElementById("btnStep2Back").addEventListener("click", () => goToStep(1));
+      document.getElementById("btnStep2Next").addEventListener("click", () => { if (validateStep2()) goToStep(3); });
+      document.getElementById("btnStep3Back").addEventListener("click", () => goToStep(2));
+      document.querySelectorAll("[data-step-nav]").forEach(b => b.addEventListener("click", () => {
+        const target = Number(b.getAttribute("data-step-nav"));
+        if (target < currentStep) goToStep(target);
+        else if (target === 2 && validateStep1()) goToStep(2);
+        else if (target === 3 && validateStep1() && validateStep2()) goToStep(3);
+      }));
+
+      document.getElementById("streamerApplicationForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!validateStep1()) return goToStep(1);
+        if (!validateStep2()) return goToStep(2);
+        if (!document.getElementById("saConfirmCheck").checked) return showToast("Lütfen onay kutusunu işaretleyin.", "error");
+        document.getElementById("saReviewFlow").hidden = true;
+        document.getElementById("saSubmittedState").hidden = false;
+        showToast("Yayıncı başvurunuz başarıyla gönderildi!", "success");
+      });
+      document.getElementById("btnReviewAgain").addEventListener("click", () => {
+        document.getElementById("saSubmittedState").hidden = true;
+        document.getElementById("saReviewFlow").hidden = false;
+      });
+
+      // Sidebar view switch
+      const allViews = document.querySelectorAll("section.view[data-view]");
+      function switchMainView(targetViewName) {
+        allViews.forEach(view => {
+          const isTarget = view.getAttribute("data-view") === targetViewName;
+          view.hidden = !isTarget;
+          if (isTarget) {
+            view.classList.remove("is-ready");
+            requestAnimationFrame(() => requestAnimationFrame(() => view.classList.add("is-ready")));
+          }
+        });
+        document.querySelectorAll(".sidebar [data-switch-view]").forEach(link => {
+          link.classList.toggle("active", link.getAttribute("data-switch-view") === targetViewName);
+        });
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.addEventListener("click", e => {
+        const sw = e.target.closest("[data-switch-view]");
+        if (!sw) return;
+        e.preventDefault();
+        switchMainView(sw.getAttribute("data-switch-view"));
+      });
+
+      // Panel tabs
+      const spTabBtns = document.querySelectorAll("[data-sp-tab]");
+      const spTabPanes = document.querySelectorAll("[data-sp-pane]");
+      spTabBtns.forEach(btn => {
+        btn.addEventListener("click", function () {
+          const targetTab = this.getAttribute("data-sp-tab");
+          spTabBtns.forEach(b => { b.classList.toggle("is-active", b === this); b.setAttribute("aria-selected", String(b === this)); });
+          spTabPanes.forEach(p => { p.hidden = p.getAttribute("data-sp-pane") !== targetTab; });
+        });
+      });
+
+      // Panel form submit
+      document.getElementById("streamerPanelForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!window.__playsellStreamlabsConnected) return showToast("Lütfen Streamlabs hesabınızı OAuth2 ile bağlayın.", "error");
+        if (!updateSpSlug()) return showToast("Lütfen geçerli bir donate linki girin.", "error");
+        document.getElementById("spPendingBanner").hidden = false;
+        showToast("Değişiklikleriniz incelenmek üzere onaya gönderildi!", "success");
+      });
+
+      // Donations search & copy buttons
+      const spDonationSearch = document.getElementById("spDonationSearch");
+      if (spDonationSearch) {
+        spDonationSearch.addEventListener("input", function () {
+          const q = this.value.trim().toLocaleLowerCase("tr-TR");
+          document.querySelectorAll("#spDonationsBody tr").forEach(r => { r.hidden = Boolean(q && !r.textContent.toLocaleLowerCase("tr-TR").includes(q)); });
+        });
+      }
+      document.querySelectorAll("[data-copy-target]").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const el = document.getElementById(this.getAttribute("data-copy-target"));
+          if (!el) return;
+          navigator.clipboard?.writeText(el.textContent.trim()).catch(() => {});
+          showToast(`${this.getAttribute("data-copy-label")} kopyalandı!`, "success");
+        });
+      });
+    })();
+  </script>
+  <script src="/js/streamlabs-integration.js"></script>
+</body>
+</html>

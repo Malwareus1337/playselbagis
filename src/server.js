@@ -9,24 +9,51 @@ const store = require("./store");
 const slClient = require("./streamlabsClient");
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const router = express.Router();
+const PORT = Number(process.env.PORT || 3456);
 const DEFAULT_STREAMER_ID = "serto-bunnymontana";
 
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(
   session({
     name: "playsell.sid",
     secret: process.env.SESSION_SECRET || "playsell-dev-session-secret",
+    proxy: true,
     resave: false,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production"
+      secure: "auto"
     }
   })
 );
+
+function resolveRedirectUri(req) {
+  const cfg = slClient.getConfig();
+  const host = (req.get("x-forwarded-host") || req.get("host") || "").split(",")[0].trim().toLowerCase();
+  const proto = (req.get("x-forwarded-proto") || req.protocol || "http").split(",")[0].trim().toLowerCase();
+  const basePath = req.baseUrl || "";
+  const inferred = `${proto}://${host}${basePath}/auth/streamlabs/callback`;
+
+  // 1) İstekten oluşan tam URL izinli listedeyse onu kullan
+  const exact = cfg.redirectUris.find((u) => u.toLowerCase() === inferred);
+  if (exact) return exact;
+
+  // 2) Host eşleşen izinli URI varsa (örn. proxy /test önekini kırpmışsa) onu kullan
+  const byHost = cfg.redirectUris.find((u) => {
+    try {
+      return new URL(u).host.toLowerCase() === host;
+    } catch {
+      return false;
+    }
+  });
+  if (byHost) return byHost;
+
+  return cfg.redirectUri;
+}
 
 function getStreamerId(req) {
   return (req.session && req.session.streamerId) || DEFAULT_STREAMER_ID;
@@ -71,7 +98,8 @@ async function ensureFreshAccessToken(streamerId) {
   return { demoMode: false, accessToken };
 }
 
-function renderOAuthCallbackPage({ ok, message, profile }) {
+function renderOAuthCallbackPage({ ok, message, profile, basePath = "" }) {
+  const safeBase = basePath ? `${basePath}/` : "/";
   const safePayload = JSON.stringify({
     type: "STREAMLABS_OAUTH_RESULT",
     ok,
@@ -112,7 +140,7 @@ function renderOAuthCallbackPage({ ok, message, profile }) {
     <div class="badge">${ok ? "Yetkilendirme Başarılı" : "Bağlantı Hatası"}</div>
     <h1>${ok ? "Streamlabs Hesabınız Bağlandı" : "Streamlabs Bağlantısı Tamamlanamadı"}</h1>
     <p>${String(message || "").replace(/</g, "&lt;")}</p>
-    <a href="/#streamer-panel">Yayıncı Paneline Dön</a>
+    <a href="${safeBase}#streamer-panel">Yayıncı Paneline Dön</a>
   </div>
   <script>
     (function () {
@@ -124,7 +152,7 @@ function renderOAuthCallbackPage({ ok, message, profile }) {
           return;
         }
       } catch (e) {}
-      setTimeout(function () { window.location.href = "/#streamer-panel"; }, 1400);
+      setTimeout(function () { window.location.href = "${safeBase}#streamer-panel"; }, 1400);
     })();
   </script>
 </body>
@@ -134,7 +162,7 @@ function renderOAuthCallbackPage({ ok, message, profile }) {
 /* =========================================================
    1. OAUTH 2.0 ROUTES (Streamlabs Yetkilendirme Akışı)
    ========================================================= */
-app.get("/auth/streamlabs", (req, res) => {
+router.get("/auth/streamlabs", (req, res) => {
   const cfg = slClient.getConfig();
   if (!cfg.configured) {
     return res
@@ -142,6 +170,7 @@ app.get("/auth/streamlabs", (req, res) => {
       .send(
         renderOAuthCallbackPage({
           ok: false,
+          basePath: req.baseUrl,
           message:
             "Sunucuda STREAMLABS_CLIENT_ID ve STREAMLABS_CLIENT_SECRET tanımlı değil. .env dosyasını doldurup sunucuyu yeniden başlatın."
         })
@@ -149,23 +178,27 @@ app.get("/auth/streamlabs", (req, res) => {
   }
 
   const state = crypto.randomBytes(24).toString("hex");
+  const activeRedirectUri = resolveRedirectUri(req);
   req.session.slOAuthState = state;
   req.session.slOAuthCreatedAt = Date.now();
+  req.session.slOAuthRedirectUri = activeRedirectUri;
   req.session.streamerId = getStreamerId(req);
 
   req.session.save(() => {
-    const authUrl = slClient.buildAuthorizeUrl(state);
+    const authUrl = slClient.buildAuthorizeUrl(state, activeRedirectUri);
     res.redirect(authUrl);
   });
 });
 
-app.get("/auth/streamlabs/callback", async (req, res) => {
+router.get("/auth/streamlabs/callback", async (req, res) => {
   const { code, state, error, error_description: errorDesc } = req.query;
+  const basePath = req.baseUrl || "";
 
   if (error) {
     return res.status(400).send(
       renderOAuthCallbackPage({
         ok: false,
+        basePath,
         message: `Streamlabs yetkilendirme iptal edildi veya reddedildi: ${errorDesc || error}`
       })
     );
@@ -173,13 +206,16 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
 
   const expectedState = req.session.slOAuthState;
   const createdAt = req.session.slOAuthCreatedAt || 0;
+  const savedRedirectUri = req.session.slOAuthRedirectUri || resolveRedirectUri(req);
   delete req.session.slOAuthState;
   delete req.session.slOAuthCreatedAt;
+  delete req.session.slOAuthRedirectUri;
 
   if (!state || !expectedState || state !== expectedState || Date.now() - createdAt > 10 * 60 * 1000) {
     return res.status(400).send(
       renderOAuthCallbackPage({
         ok: false,
+        basePath,
         message: "Güvenlik doğrulaması (OAuth state) başarısız veya zaman aşımına uğradı. Lütfen tekrar deneyin."
       })
     );
@@ -189,13 +225,14 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
     return res.status(400).send(
       renderOAuthCallbackPage({
         ok: false,
+        basePath,
         message: "Streamlabs yetkilendirme kodu (code) alınamadı."
       })
     );
   }
 
   try {
-    const tokenData = await slClient.exchangeCodeForToken(code);
+    const tokenData = await slClient.exchangeCodeForToken(code, savedRedirectUri);
     const accessToken = tokenData.access_token;
     const refreshToken = tokenData.refresh_token || null;
     const expiresIn = tokenData.expires_in || 3600;
@@ -226,6 +263,7 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
         return res.status(401).send(
           renderOAuthCallbackPage({
             ok: false,
+            basePath,
             message: userErr.message
           })
         );
@@ -255,6 +293,7 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
     return res.send(
       renderOAuthCallbackPage({
         ok: true,
+        basePath,
         message: `${profile.displayName} hesabı Playsell ile başarıyla eşleştirildi. Bu pencere otomatik kapanacak.`,
         profile
       })
@@ -263,6 +302,7 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
     return res.status(502).send(
       renderOAuthCallbackPage({
         ok: false,
+        basePath,
         message: `Token değişimi başarısız oldu: ${err.message}`
       })
     );
@@ -272,20 +312,20 @@ app.get("/auth/streamlabs/callback", async (req, res) => {
 /* =========================================================
    2. STREAMLABS API ENDPOINTS (Durum, Demo, Alert, Test Bağışı)
    ========================================================= */
-app.get("/api/streamlabs/status", (req, res) => {
+router.get("/api/streamlabs/status", (req, res) => {
   const cfg = slClient.getConfig();
   const status = store.getPublicStatus(getStreamerId(req));
   res.json({
     ok: true,
     oauthConfigured: cfg.configured,
     allowDemoMode: cfg.allowDemoMode,
-    redirectUri: cfg.redirectUri,
+    redirectUri: resolveRedirectUri(req),
     configuredScopes: cfg.scopes,
     ...status
   });
 });
 
-app.post("/api/streamlabs/demo-connect", (req, res) => {
+router.post("/api/streamlabs/demo-connect", (req, res) => {
   const cfg = slClient.getConfig();
   if (!cfg.allowDemoMode) {
     return res.status(403).json({ ok: false, message: "Demo modu bu sunucuda kapalı." });
@@ -317,7 +357,7 @@ app.post("/api/streamlabs/demo-connect", (req, res) => {
   });
 });
 
-app.post("/api/streamlabs/disconnect", (req, res) => {
+router.post("/api/streamlabs/disconnect", (req, res) => {
   const streamerId = getStreamerId(req);
   store.disconnectStreamlabs(streamerId);
   res.json({
@@ -327,12 +367,12 @@ app.post("/api/streamlabs/disconnect", (req, res) => {
   });
 });
 
-app.get("/api/streamlabs/alert-settings", (req, res) => {
+router.get("/api/streamlabs/alert-settings", (req, res) => {
   const rec = store.getStreamer(getStreamerId(req));
   res.json({ ok: true, alertSettings: rec.alertSettings });
 });
 
-app.put("/api/streamlabs/alert-settings", (req, res) => {
+router.put("/api/streamlabs/alert-settings", (req, res) => {
   const body = req.body || {};
   const mode = body.mode === "streamlabs_default" ? "streamlabs_default" : "custom";
   const messageTemplate = String(body.messageTemplate || "*{name}* *{amount} {currency}* bağışladı!").trim().slice(0, 180);
@@ -375,7 +415,7 @@ app.put("/api/streamlabs/alert-settings", (req, res) => {
   });
 });
 
-app.post("/api/streamlabs/test-donation", async (req, res) => {
+router.post("/api/streamlabs/test-donation", async (req, res) => {
   const streamerId = getStreamerId(req);
   const body = req.body || {};
 
@@ -534,7 +574,7 @@ app.post("/api/streamlabs/test-donation", async (req, res) => {
   }
 });
 
-app.get("/api/streamlabs/donations", async (req, res) => {
+router.get("/api/streamlabs/donations", async (req, res) => {
   const streamerId = getStreamerId(req);
   const rec = store.getStreamer(streamerId);
 
@@ -585,13 +625,21 @@ app.get("/api/streamlabs/donations", async (req, res) => {
 });
 
 /* =========================================================
-   3. STATIC FRONTEND
+   3. STATIC FRONTEND & MOUNT (/test + /)
    ========================================================= */
-app.use(express.static(path.join(__dirname, "..", "public")));
+router.use(express.static(path.join(__dirname, "..", "public")));
+
+// /test adresine sondaki "/" olmadan gelinirse göreli CSS/JS yolları için /test/ adresine yönlendir
+app.get("/test", (req, res, next) => {
+  if (req.originalUrl === "/test") return res.redirect(301, "/test/");
+  return next();
+});
+app.use("/test", router);
+app.use("/", router);
 
 app.listen(PORT, () => {
   const cfg = slClient.getConfig();
   console.log(`\nPlaysell Streamlabs OAuth2 Sunucusu çalışıyor: http://localhost:${PORT}`);
-  console.log(`OAuth2 Callback URL : ${cfg.redirectUri}`);
+  console.log(`İzinli Callback URL'ler: ${cfg.redirectUris.join(" | ")}`);
   console.log(`Streamlabs Canlı Mod: ${cfg.configured ? "AKTİF" : "PASİF (.env içinde Client ID/Secret bekleniyor — Demo modu açık)"}\n`);
 });

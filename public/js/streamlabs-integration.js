@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  const BASE_PATH = window.location.pathname.startsWith("/test") ? "/test" : "";
+  function appUrl(path) {
+    return `${BASE_PATH}${path}`;
+  }
+
   const state = {
     oauthConfigured: false,
     allowDemoMode: true,
@@ -65,7 +70,7 @@
      API Helpers
      --------------------------------------------------- */
   async function apiJson(url, options) {
-    const res = await fetch(url, {
+    const res = await fetch(appUrl(url), {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       ...options
     });
@@ -120,14 +125,14 @@
     const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
 
     oauthPopup = window.open(
-      "/auth/streamlabs",
+      appUrl("/auth/streamlabs"),
       "playsell_streamlabs_oauth",
       `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
     );
 
     if (!oauthPopup) {
       // Popup engellendiyse aynı sekmede yönlendir
-      window.location.href = "/auth/streamlabs";
+      window.location.href = appUrl("/auth/streamlabs");
     }
   }
 

@@ -3,8 +3,16 @@ const STREAMLABS_API_BASE = "https://streamlabs.com/api/v2.0";
 function getConfig() {
   const clientId = (process.env.STREAMLABS_CLIENT_ID || "").trim();
   const clientSecret = (process.env.STREAMLABS_CLIENT_SECRET || "").trim();
-  const appBase = (process.env.APP_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const appBase = (process.env.APP_BASE_URL || "http://localhost:3456").replace(/\/+$/, "");
   const redirectUri = (process.env.STREAMLABS_REDIRECT_URI || `${appBase}/auth/streamlabs/callback`).trim();
+  const extraUris = (
+    process.env.STREAMLABS_EXTRA_REDIRECT_URIS ||
+    "https://pinpirikli.com/test/auth/streamlabs/callback,http://localhost:3456/auth/streamlabs/callback"
+  )
+    .split(",")
+    .map((u) => u.trim())
+    .filter(Boolean);
+  const redirectUris = Array.from(new Set([redirectUri, ...extraUris]));
   const scopesRaw = (
     process.env.STREAMLABS_SCOPES ||
     "donations.read donations.create alerts.create socket.token"
@@ -16,6 +24,7 @@ function getConfig() {
     clientId,
     clientSecret,
     redirectUri,
+    redirectUris,
     scopes,
     scopesString: scopes.join(" "),
     configured: Boolean(clientId && clientSecret),
@@ -23,14 +32,14 @@ function getConfig() {
   };
 }
 
-function buildAuthorizeUrl(state) {
+function buildAuthorizeUrl(state, redirectUriOverride) {
   const cfg = getConfig();
   if (!cfg.configured) {
     throw new Error("STREAMLABS_CLIENT_ID ve STREAMLABS_CLIENT_SECRET tanımlı değil.");
   }
   const params = new URLSearchParams({
     client_id: cfg.clientId,
-    redirect_uri: cfg.redirectUri,
+    redirect_uri: redirectUriOverride || cfg.redirectUri,
     response_type: "code",
     scope: cfg.scopesString,
     state
@@ -63,13 +72,13 @@ async function parseStreamlabsResponse(res) {
   return data;
 }
 
-async function exchangeCodeForToken(code) {
+async function exchangeCodeForToken(code, redirectUriOverride) {
   const cfg = getConfig();
   const body = new URLSearchParams({
     grant_type: "authorization_code",
     client_id: cfg.clientId,
     client_secret: cfg.clientSecret,
-    redirect_uri: cfg.redirectUri,
+    redirect_uri: redirectUriOverride || cfg.redirectUri,
     code: String(code)
   });
 
